@@ -69,3 +69,11 @@ venv/
 garden-secrets/
 secrets.yaml
 .envrc
+
+# liveness status sidecars
+*.status
+sovereign-status/
+# model artifacts
+*.gguf
+*.npz
+out/
