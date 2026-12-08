@@ -2,47 +2,44 @@
 setlocal enabledelayedexpansion
 
 echo ===================================================
-echo   Offline Local USB Staging (Zero Network)
+echo   Chromebook Shimboot Local USB Prep Script
 echo ===================================================
 echo.
 
-set "SRC_DIR=%~dp0"
-set "USB_DRIVE=D"
-set /p USB_DRIVE="Confirm USB Drive letter [Default: D]: "
-set "USB_ROOT=%USB_DRIVE%:\"
-set "BACKUP_DIR=%SRC_DIR%usb_local_backup"
-set "STAGE_DIR=%SRC_DIR%shimboot_extracted"
+:: Define the exact local file name based on your screenshot
+set "LOCAL_BIN=shimboot_snappy.bin"
 
-if not exist "%USB_ROOT%" (
-    echo [ERROR] USB Drive %USB_ROOT% not found. Plug it in and retry.
+:: Check if the file exists in the same folder as this script
+if not exist "%LOCAL_BIN%" (
+    echo [ERROR] Could not find %LOCAL_BIN% in the current directory.
+    echo Please make sure the .bin file is in the same folder as this script.
     pause
     exit /b 1
 )
 
-echo [1/3] Backing up existing files from %USB_ROOT% to %BACKUP_DIR%...
-if not exist "%BACKUP_DIR%" mkdir "%BACKUP_DIR%"
-xcopy "%USB_ROOT%*" "%BACKUP_DIR%\" /E /I /H /Y >nul
-
-echo [2/3] Extracting local shimboot_corsola.zip...
-if not exist "%STAGE_DIR%" mkdir "%STAGE_DIR%"
-if exist "%SRC_DIR%shimboot_corsola.zip" (
-    powershell -NoProfile -Command "Expand-Archive -Path '%SRC_DIR%shimboot_corsola.zip' -DestinationPath '%STAGE_DIR%' -Force"
-) else (
-    echo [ERROR] shimboot_corsola.zip not found in %SRC_DIR%
+:: Verify the file size to ensure it's not a corrupted 0-byte file
+for %%A in ("%LOCAL_BIN%") do set "FILE_SIZE=%%~zA"
+if %FILE_SIZE% LSS 1000000 (
+    echo [ERROR] %LOCAL_BIN% appears to be corrupted or too small ^(%FILE_SIZE% bytes^).
     pause
     exit /b 1
 )
 
+echo Found local file: %LOCAL_BIN% (Size: %FILE_SIZE% bytes)
+echo.
+
+:: Ask for the USB drive letter
+set /p USB_DRIVE="Enter your USB drive letter (e.g., D): "
+
 echo.
 echo ===================================================
-echo   [3/3] READY FOR OFFLINE FLASH:
-echo   1. Your USB files are safely backed up in:
-echo      %BACKUP_DIR%
-echo   2. Open Rufus or balenaEtcher on Windows.
-echo   3. Select local image:
-echo      %STAGE_DIR%\shimboot_corsola.bin
-echo   4. Flash onto USB Drive (%USB_ROOT%).
-echo   5. After flashing completes, run this script again
-echo      or copy %BACKUP_DIR% back onto the USB drive.
+echo   READY TO FLASH:
+echo   1. Open Rufus or balenaEtcher on Windows.
+echo   2. Select image: %~dp0%LOCAL_BIN%
+echo   3. Select target: USB Drive (%USB_DRIVE%:) and click Flash.
 echo ===================================================
+echo.
+echo NOTE: If you need the MrChromebox scripts on the USB drive 
+echo after flashing, you will need to copy them manually.
+echo.
 pause
