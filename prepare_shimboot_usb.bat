@@ -1,48 +1,68 @@
-import Foundation
+@echo off
+setlocal enabledelayedexpansion
 
-// 1. Configuration
-let imagePath = "/path/to/shimboot_snappy.bin"
-let targetDisk = "/dev/disk2" // WARNING: Change this to your actual USB drive identifier!
+echo ===================================================
+echo   Offline Local USB Staging (Zero Network)
+echo   Chromebook Shimboot Local USB Prep Script
+echo ===================================================
+echo.
 
-func flashUSB() {
-    print("⚠️ WARNING: This will erase \(targetDisk). Proceeding in 5 seconds...")
-    sleep(5)
-    
-    let process = Process()
-    // Using 'dd' to write the raw image
-    process.executableURL = URL(fileURLWithPath: "/bin/dd")
-    process.arguments = [
-        "if=\(imagePath)",
-        "of=\(targetDisk)",
-        "bs=4m"
-    ]
-    
-    // 'dd' requires root privileges (sudo)
-    // The script must be run with sudo for this to work.
-    
-    let pipe = Pipe()
-    process.standardOutput = pipe
-    process.standardError = pipe
-    
-    do {
-        print("Starting flash process...")
-        try process.run()
-        process.waitUntilExit()
-        
-        if process.terminationStatus == 0 {
-            print("✅ Flash complete!")
-            // Force macOS to re-read the new partition table
-            let syncProcess = Process()
-            syncProcess.executableURL = URL(fileURLWithPath: "/bin/sync")
-            try syncProcess.run()
-            syncProcess.waitUntilExit()
-            print("Drive synced and ready.")
-        } else {
-            print("❌ Flash failed with exit code: \(process.terminationStatus)")
-        }
-    } catch {
-        print("❌ Failed to run dd: \(error)")
-    }
-}
+:: Set directories
+set "SRC_DIR=%~dp0"
+set "BACKUP_DIR=%SRC_DIR%usb_local_backup"
+set "LOCAL_BIN=shimboot_snappy.bin"
 
-flashUSB()
+:: Verify the .bin file exists first
+if not exist "%LOCAL_BIN%" (
+    echo [ERROR] Could not find %LOCAL_BIN% in the current directory.
+    echo Please make sure the .bin file is in the same folder as this script.
+    pause
+    exit /b 1
+)
+
+:: Verify the file size is large enough to be valid
+for %%A in ("%LOCAL_BIN%") do set "FILE_SIZE=%%~zA"
+if !FILE_SIZE! LSS 1000000 (
+    echo [ERROR] %LOCAL_BIN% appears to be corrupted or too small ^(!FILE_SIZE! bytes^).
+    pause
+    exit /b 1
+)
+echo Found local image: %LOCAL_BIN% (Size: !FILE_SIZE! bytes)
+echo.
+
+:: Ask for USB drive letter (Only once)
+set "USB_DRIVE=D"
+set /p USB_DRIVE="Confirm USB Drive letter [Default: D]: "
+set "USB_ROOT=%USB_DRIVE%:\"
+
+:: Check if the USB drive is plugged in
+if not exist "%USB_ROOT%" (
+    echo [ERROR] USB Drive %USB_ROOT% not found. Plug it in and retry.
+    pause
+    exit /b 1
+)
+
+echo.
+echo [1/2] Backing up existing files from %USB_ROOT% to %BACKUP_DIR%...
+if not exist "%BACKUP_DIR%" mkdir "%BACKUP_DIR%"
+xcopy "%USB_ROOT%*" "%BACKUP_DIR%\" /E /I /H /Y >nul
+echo Backup complete.
+
+echo.
+echo [2/2] Preparing for flash...
+echo ===================================================
+echo   READY FOR OFFLINE FLASH:
+echo   1. Your USB files are safely backed up in:
+echo      %BACKUP_DIR%
+echo   2. Open Rufus or balenaEtcher on Windows.
+echo   3. Select local image:
+echo      %SRC_DIR%%LOCAL_BIN%
+echo   4. Flash onto USB Drive (%USB_ROOT%).
+echo   5. After flashing completes, run this script again
+echo      or copy %BACKUP_DIR% back onto the USB drive.
+echo ===================================================
+echo.
+echo NOTE: If you need the MrChromebox scripts on the USB drive 
+echo after flashing, you will need to copy them manually from your backup.
+echo.
+pause
