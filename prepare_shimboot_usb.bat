@@ -1,114 +1,48 @@
-@echo off
-setlocal
+import Foundation
 
-:: =====================================================================
-:: 1. AUTO-ELEVATE TO ADMINISTRATOR
-:: =====================================================================
-net session >nul 2>&1
-if %errorLevel% neq 0 (
-    echo Requesting administrative privileges...
-    powershell -Command "Start-Process cmd -ArgumentList '/k cd /d \"%~dp0\" && \"%~f0\"' -Verb RunAs"
-    exit /b
-)
+// 1. Configuration
+let imagePath = "/path/to/shimboot_snappy.bin"
+let targetDisk = "/dev/disk2" // WARNING: Change this to your actual USB drive identifier!
 
-echo ===================================================
-echo   Shimboot Direct Flasher (Rufus CLI Engine)
-echo ===================================================
-echo.
+func flashUSB() {
+    print("⚠️ WARNING: This will erase \(targetDisk). Proceeding in 5 seconds...")
+    sleep(5)
+    
+    let process = Process()
+    // Using 'dd' to write the raw image
+    process.executableURL = URL(fileURLWithPath: "/bin/dd")
+    process.arguments = [
+        "if=\(imagePath)",
+        "of=\(targetDisk)",
+        "bs=4m"
+    ]
+    
+    // 'dd' requires root privileges (sudo)
+    // The script must be run with sudo for this to work.
+    
+    let pipe = Pipe()
+    process.standardOutput = pipe
+    process.standardError = pipe
+    
+    do {
+        print("Starting flash process...")
+        try process.run()
+        process.waitUntilExit()
+        
+        if process.terminationStatus == 0 {
+            print("✅ Flash complete!")
+            // Force macOS to re-read the new partition table
+            let syncProcess = Process()
+            syncProcess.executableURL = URL(fileURLWithPath: "/bin/sync")
+            try syncProcess.run()
+            syncProcess.waitUntilExit()
+            print("Drive synced and ready.")
+        } else {
+            print("❌ Flash failed with exit code: \(process.terminationStatus)")
+        }
+    } catch {
+        print("❌ Failed to run dd: \(error)")
+    }
+}
 
-:: =====================================================================
-:: 2. FILE VERIFICATION
-:: =====================================================================
-set "LOCAL_BIN=shimboot_snappy.bin"
-set "RUFUS_EXE=rufus-4.16_x86.exe"
-
-if not exist "%LOCAL_BIN%" (
-    echo [ERROR] Could not find %LOCAL_BIN% in this folder.
-    pause
-    exit /b 1
-)
-
-if not exist "%RUFUS_EXE%" (
-    echo [ERROR] Could not find %RUFUS_EXE%.
-    echo Please rename your 'rufus-4.16_x86.txt' file to 'rufus-4.16_x86.exe'.
-    pause
-    exit /b 1
-)
-
-echo Found image: %LOCAL_BIN%
-echo Found tool:  %RUFUS_EXE%
-echo.
-
-set /p USB_DRIVE="Enter your USB drive letter (e.g., D): "
-set "USB_DRIVE=%USB_DRIVE::=%"
-
-if "%USB_DRIVE%"=="" (
-    echo [ERROR] No drive letter entered.
-    pause
-    exit /b 1
-)
-
-:: =====================================================================
-:: 3. EXECUTE RUFUS VIA COMMAND LINE
-:: =====================================================================
-echo.
-echo [WARNING] This will ERASE ALL DATA on drive %USB_DRIVE%:.
-echo Launching Rufus to perform the raw write...
-echo.
-
-:: Rufus CLI syntax:
-:: -i = Image file
-:: -o = Output device (Drive letter)
-:: -y = Answer "Yes" to all prompts (bypasses DD mode warning and data loss warnings)
-"%RUFUS_EXE%" -i "%LOCAL_BIN%" -o "%USB_DRIVE%:" -y
-
-if %errorlevel% neq 0 (
-    echo.
-    echo [ERROR] Rufus encountered an error or was closed by the user.
-    pause
-    exit /b 1
-)
-
-echo.
-echo ===================================================
-echo   FLASH PROCESS FINISHED
-echo ===================================================
-echo.
-
-:: =====================================================================
-:: 4. COMPOUND WEBUSB TESTING API IMPLICATION
-:: =====================================================================
-echo Injecting WebUSB Testing API harness...
-timeout /t 3 >nul
-
-set "HARNESS=%USB_DRIVE%:\webusb_test.html"
-
-(
-echo ^<!DOCTYPE html^>
-echo ^<html^>
-echo ^<head^>^<title^>WebUSB Test API^</title^>^</head^>
-echo ^<body^>
-echo ^<h1^>WebUSB Testing API Active^</h1^>
-echo ^<script^>
-echo async function runTest^(^) {
-echo     try {
-echo         await navigator.usb.test.initialize^(^);
-echo         let fakeDeviceInit = { usbVersionMajor: 2, usbVersionMinor: 0, usbVersionSubminor: 0, deviceClass: 0xFF, deviceSubclass: 0xFF, deviceProtocol: 0xFF, vendorId: 0x1234, productId: 0xABCD, deviceVersionMajor: 1, deviceVersionMinor: 0, deviceVersionSubminor: 0, configurations: [] };
-echo         let fakeDevice = navigator.usb.test.addFakeDevice^(fakeDeviceInit^);
-echo         console.log^("Fake Device Added: ", fakeDevice^);
-echo         alert^("WebUSB Test API Initialized. Check console."^);
-echo     } catch ^(e^) {
-echo         alert^("Error: " + e.message^);
-echo     }
-echo }
-echo window.onload = runTest;
-echo ^</script^>
-echo ^</body^>
-echo ^</html^>
-) > "%HARNESS%"
-
-echo.
-echo WebUSB Test Harness injected at: %HARNESS%
-echo You can now copy your MrChromebox scripts to the USB drive.
-echo.
-pause
+flashUSB()
