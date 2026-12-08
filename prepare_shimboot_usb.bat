@@ -2,33 +2,35 @@
 setlocal enabledelayedexpansion
 
 :: =====================================================================
-:: 1. AUTO-ELEVATE TO ADMINISTRATOR (Bypasses manual right-click lock)
+:: 1. AUTO-ELEVATION & WINDOW PERSISTENCE
 :: =====================================================================
+:: Check if running as Admin
 net session >nul 2>&1
 if %errorLevel% neq 0 (
     echo Requesting administrative privileges...
-    powershell -Command "Start-Process cmd -ArgumentList '/c cd /d \"%~dp0\" && \"%~f0\"' -Verb RunAs"
+    :: Uses '/k' to force the new Admin window to STAY OPEN
+    powershell -Command "Start-Process cmd -ArgumentList '/k cd /d \"%~dp0\" && \"%~f0\"' -Verb RunAs"
     exit /b
 )
 
+:: =====================================================================
+:: 2. FILE VERIFICATION
+:: =====================================================================
 echo ===================================================
 echo   Chromebook Shimboot Direct USB Writer
-echo   (Auto-Elevated + Force Disk Offline)
 echo ===================================================
 echo.
 
-:: =====================================================================
-:: 2. FILE VERIFICATION (From your corrected snippet)
-:: =====================================================================
 set "LOCAL_BIN=shimboot_snappy.bin"
 
 if not exist "%LOCAL_BIN%" (
     echo [ERROR] Could not find %LOCAL_BIN% in the current directory.
-    echo Please make sure the .bin file is in the same folder as this script.
+    echo Please make sure the .bin file is in the exact same folder as this script.
     pause
     exit /b 1
 )
 
+:: Verify file size to ensure it's not a corrupted 0-byte download
 for %%A in ("%LOCAL_BIN%") do set "FILE_SIZE=%%~zA"
 if %FILE_SIZE% LSS 1000000 (
     echo [ERROR] %LOCAL_BIN% appears to be corrupted or too small ^(%FILE_SIZE% bytes^).
@@ -43,8 +45,14 @@ set /p USB_DRIVE="Enter your USB drive letter (e.g., D): "
 :: Strip the colon if the user typed it
 set "USB_DRIVE=%USB_DRIVE::=%"
 
+if "%USB_DRIVE%"=="" (
+    echo [ERROR] No drive letter entered.
+    pause
+    exit /b 1
+)
+
 :: =====================================================================
-:: 3. DIRECT FLASH PROCESS (Bypasses Windows Locks)
+:: 3. PREPARE AND FLASH IMAGE
 :: =====================================================================
 echo.
 echo [1/3] Copying image to temporary system storage to bypass file locks...
@@ -59,7 +67,7 @@ if errorlevel 1 (
 echo [2/3] Generating temporary PowerShell script...
 set "PS_SCRIPT=%TEMP%\flash_usb.ps1"
 
-:: Create the PowerShell script file
+:: Create the robust PowerShell script file
 echo param([string]$DriveLetter, [string]$ImagePath) > "%PS_SCRIPT%"
 echo $ErrorActionPreference = 'Stop' >> "%PS_SCRIPT%"
 echo try { >> "%PS_SCRIPT%"
@@ -106,7 +114,7 @@ echo ===================================================
 echo.
 
 :: =====================================================================
-:: 4. APPENDED PYTHON CODE EXECUTION
+:: 4. APPENDED PYTHON CODE EXECUTION (LLAMA-CPP-PYTHON)
 :: =====================================================================
 echo ===================================================
 echo   PYTHON SETUP: Installing llama-cpp-python
@@ -120,6 +128,7 @@ if %errorlevel% neq 0 (
 ) else (
     echo Python found. Executing installation script...
     
+    :: Execute the exact python code you requested
     python -c "import sys, subprocess; subprocess.run([sys.executable, '-m', 'pip', 'install', '-q', 'llama-cpp-python'])"
     
     if %errorlevel% equ 0 (
