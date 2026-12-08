@@ -1,17 +1,19 @@
 @echo off
 setlocal enabledelayedexpansion
-:: Ensure the script runs as Administrator
+
+:: =====================================================================
+:: AUTO-ELEVATE TO ADMINISTRATOR (Triggers UAC prompt automatically)
+:: =====================================================================
 net session >nul 2>&1
 if %errorLevel% neq 0 (
-    echo [ERROR] This script must be run as Administrator.
-    echo Please right-click the .bat file and select "Run as administrator".
-    pause
-    exit /b 1
+    echo Requesting administrative privileges...
+    powershell -Command "Start-Process cmd -ArgumentList '/c cd /d \"%~dp0\" && \"%~f0\"' -Verb RunAs"
+    exit /b
 )
 
 echo ===================================================
 echo   Chromebook Shimboot Local USB Direct Writer
-echo   (Error-Bypass Edition)
+echo   (Auto-Elevated + Force Disk Offline)
 echo ===================================================
 echo.
 
@@ -47,8 +49,8 @@ echo try { >> "%PS_SCRIPT%"
 echo     Write-Host 'Finding physical disk for drive' $DriveLetter... >> "%PS_SCRIPT%"
 echo     $disk = Get-Partition -DriveLetter $DriveLetter -ErrorAction Stop ^| Get-Disk >> "%PS_SCRIPT%"
 echo     $diskNumber = $disk.Number >> "%PS_SCRIPT%"
-echo     Write-Host 'Dismounting volume to release Windows locks...' >> "%PS_SCRIPT%"
-echo     Dismount-Volume -DriveLetter $DriveLetter -Force -ErrorAction SilentlyContinue >> "%PS_SCRIPT%"
+echo     Write-Host 'Forcing disk offline to bypass Windows locks...' >> "%PS_SCRIPT%"
+echo     Set-Disk -Number $diskNumber -IsOffline $true -ErrorAction SilentlyContinue >> "%PS_SCRIPT%"
 echo     Write-Host 'Writing image to PhysicalDrive' $diskNumber '...' >> "%PS_SCRIPT%"
 echo     $srcStream = [System.IO.File]::OpenRead($ImagePath) >> "%PS_SCRIPT%"
 echo     $destHandle = [System.IO.File]::OpenWrite('\\.\PhysicalDrive' + $diskNumber) >> "%PS_SCRIPT%"
@@ -67,19 +69,51 @@ echo     Write-Host 'Make sure the drive is not in use by any other program.' -F
 echo } finally { >> "%PS_SCRIPT%"
 echo     if ($null -ne $srcStream) { $srcStream.Close() } >> "%PS_SCRIPT%"
 echo     if ($null -ne $destHandle) { $destHandle.Close() } >> "%PS_SCRIPT%"
+echo     Write-Host 'Bringing disk back online...' >> "%PS_SCRIPT%"
+echo     Set-Disk -Number $diskNumber -IsOffline $false -ErrorAction SilentlyContinue >> "%PS_SCRIPT%"
 echo } >> "%PS_SCRIPT%"
 
 echo [3/3] Flashing drive %USB_DRIVE%:...
 echo.
 powershell -NoProfile -ExecutionPolicy Bypass -File "%PS_SCRIPT%" -DriveLetter "%USB_DRIVE%" -ImagePath "%TEMP_BIN%"
 
-:: Cleanup
+:: Cleanup Flash Temp Files
 if exist "%TEMP_BIN%" del /F /Q "%TEMP_BIN%"
 if exist "%PS_SCRIPT%" del /F /Q "%PS_SCRIPT%"
 
 echo.
 echo ===================================================
 echo   FLASH PROCESS FINISHED
-echo   You can now copy your scripts (firmware-util.sh, etc.) onto the USB drive.
+echo   You can now copy your scripts onto the USB drive.
 echo ===================================================
+echo.
+
+:: =====================================================================
+:: APPENDED PYTHON CODE EXECUTION
+:: =====================================================================
+echo ===================================================
+echo   PYTHON SETUP: Installing llama-cpp-python
+echo ===================================================
+
+python --version >nul 2>&1
+if %errorlevel% neq 0 (
+    echo [WARNING] Python is not installed or not in your PATH.
+    echo Skipping the installation of llama-cpp-python.
+) else (
+    echo Python found. Executing installation script...
+    
+    :: Execute the exact python code you provided via the command line
+    python -c "import sys, subprocess; subprocess.run([sys.executable, '-m', 'pip', 'install', '-q', 'llama-cpp-python'])"
+    
+    if %errorlevel% equ 0 (
+        echo.
+        echo [SUCCESS] llama-cpp-python has been installed successfully.
+    ) else (
+        echo.
+        echo [ERROR] Failed to install llama-cpp-python. Check your pip configuration.
+    )
+)
+
+echo.
+echo All tasks finished.
 pause
