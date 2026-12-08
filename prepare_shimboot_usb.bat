@@ -1,45 +1,72 @@
 @echo off
 setlocal enabledelayedexpansion
+:: Ensure the script runs as Administrator
+net session >nul 2>&1
+if %errorLevel% neq 0 (
+    echo [ERROR] This script must be run as Administrator.
+    echo Please right-click the .bat file and select "Run as administrator".
+    pause
+    exit /b 1
+)
 
 echo ===================================================
-echo   Chromebook Shimboot Local USB Prep Script
+echo   Chromebook Shimboot Local USB Direct Writer
 echo ===================================================
 echo.
 
-:: Define the exact local file name based on your screenshot
 set "LOCAL_BIN=shimboot_snappy.bin"
 
-:: Check if the file exists in the same folder as this script
 if not exist "%LOCAL_BIN%" (
     echo [ERROR] Could not find %LOCAL_BIN% in the current directory.
-    echo Please make sure the .bin file is in the same folder as this script.
     pause
     exit /b 1
 )
 
-:: Verify the file size to ensure it's not a corrupted 0-byte file
 for %%A in ("%LOCAL_BIN%") do set "FILE_SIZE=%%~zA"
-if %FILE_SIZE% LSS 1000000 (
-    echo [ERROR] %LOCAL_BIN% appears to be corrupted or too small ^(%FILE_SIZE% bytes^).
-    pause
-    exit /b 1
-)
-
 echo Found local file: %LOCAL_BIN% (Size: %FILE_SIZE% bytes)
 echo.
 
-:: Ask for the USB drive letter
 set /p USB_DRIVE="Enter your USB drive letter (e.g., D): "
+
+:: Strip the colon if the user typed it
+set "USB_DRIVE=%USB_DRIVE::=%"
+
+echo.
+echo [WARNING] This will ERASE ALL DATA on drive %USB_DRIVE%:.
+echo The script will now write the image directly to the physical disk.
+pause
+
+:: Use PowerShell to write the raw image to the physical drive
+powershell -NoProfile -ExecutionPolicy Bypass -Command ^
+  "$driveLetter = '%USB_DRIVE%';" ^
+  "$imagePath = '%~dp0%LOCAL_BIN%';" ^
+  "$disk = Get-Partition -DriveLetter $driveLetter | Get-Disk;" ^
+  "if (-not $disk) { Write-Host '[ERROR] Could not find disk for drive letter' $driveLetter; exit 1 }" ^
+  "$diskNumber = $disk.Number;" ^
+  "Write-Host 'Writing image to PhysicalDrive' $diskNumber '...';" ^
+  "$srcStream = [System.IO.File]::OpenRead($imagePath);" ^
+  "$destHandle = [System.IO.File]::OpenWrite('\\\\.\\PhysicalDrive' + $diskNumber);" ^
+  "$buffer = New-Object byte[] 1048576;" ^
+  "$totalBytes = $srcStream.Length;" ^
+  "$written = 0;" ^
+  "while (($read = $srcStream.Read($buffer, 0, $buffer.Length)) -gt 0) {" ^
+  "  $destHandle.Write($buffer, 0, $read);" ^
+  "  $written += $read;" ^
+  "  Write-Progress -Activity 'Writing image' -Status ('{0:N0} / {1:N0} MB' -f ($written/1MB), ($totalBytes/1MB)) -PercentComplete (($written / $totalBytes) * 100);" ^
+  "}" ^
+  "$srcStream.Close();" ^
+  "$destHandle.Close();" ^
+  "Write-Host 'Done!';"
+
+if errorlevel 1 (
+    echo [ERROR] Failed to write image.
+    pause
+    exit /b 1
+)
 
 echo.
 echo ===================================================
-echo   READY TO FLASH:
-echo   1. Open Rufus or balenaEtcher on Windows.
-echo   2. Select image: %~dp0%LOCAL_BIN%
-echo   3. Select target: USB Drive (%USB_DRIVE%:) and click Flash.
+echo   FLASH COMPLETE
+echo   You can now copy your scripts onto the USB drive.
 echo ===================================================
-echo.
-echo NOTE: If you need the MrChromebox scripts on the USB drive 
-echo after flashing, you will need to copy them manually.
-echo.
 pause
