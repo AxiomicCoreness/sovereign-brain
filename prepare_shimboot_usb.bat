@@ -2,7 +2,7 @@
 setlocal enabledelayedexpansion
 
 :: =====================================================================
-:: AUTO-ELEVATE TO ADMINISTRATOR (Triggers UAC prompt automatically)
+:: AUTO-ELEVATE TO ADMINISTRATOR
 :: =====================================================================
 net session >nul 2>&1
 if %errorLevel% neq 0 (
@@ -21,6 +21,7 @@ set "LOCAL_BIN=shimboot_snappy.bin"
 
 if not exist "%LOCAL_BIN%" (
     echo [ERROR] Could not find %LOCAL_BIN% in the current directory.
+    echo Please make sure the .bin file is in the same folder as this script.
     pause
     exit /b 1
 )
@@ -65,7 +66,6 @@ echo     } >> "%PS_SCRIPT%"
 echo     Write-Host 'Success!' -ForegroundColor Green >> "%PS_SCRIPT%"
 echo } catch { >> "%PS_SCRIPT%"
 echo     Write-Host 'ERROR: ' $_.Exception.Message -ForegroundColor Red >> "%PS_SCRIPT%"
-echo     Write-Host 'Make sure the drive is not in use by any other program.' -ForegroundColor Yellow >> "%PS_SCRIPT%"
 echo } finally { >> "%PS_SCRIPT%"
 echo     if ($null -ne $srcStream) { $srcStream.Close() } >> "%PS_SCRIPT%"
 echo     if ($null -ne $destHandle) { $destHandle.Close() } >> "%PS_SCRIPT%"
@@ -99,10 +99,10 @@ python --version >nul 2>&1
 if %errorlevel% neq 0 (
     echo [WARNING] Python is not installed or not in your PATH.
     echo Skipping the installation of llama-cpp-python.
+    echo Please install Python from python.org and check "Add to PATH".
 ) else (
     echo Python found. Executing installation script...
     
-    :: Execute the exact python code you provided via the command line
     python -c "import sys, subprocess; subprocess.run([sys.executable, '-m', 'pip', 'install', '-q', 'llama-cpp-python'])"
     
     if %errorlevel% equ 0 (
