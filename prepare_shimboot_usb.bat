@@ -11,6 +11,7 @@ if %errorLevel% neq 0 (
 
 echo ===================================================
 echo   Chromebook Shimboot Local USB Direct Writer
+echo   (Error-Bypass Edition)
 echo ===================================================
 echo.
 
@@ -22,51 +23,63 @@ if not exist "%LOCAL_BIN%" (
     exit /b 1
 )
 
-for %%A in ("%LOCAL_BIN%") do set "FILE_SIZE=%%~zA"
-echo Found local file: %LOCAL_BIN% (Size: %FILE_SIZE% bytes)
-echo.
-
 set /p USB_DRIVE="Enter your USB drive letter (e.g., D): "
-
 :: Strip the colon if the user typed it
 set "USB_DRIVE=%USB_DRIVE::=%"
 
 echo.
-echo [WARNING] This will ERASE ALL DATA on drive %USB_DRIVE%:.
-echo The script will now write the image directly to the physical disk.
-pause
-
-:: Use PowerShell to write the raw image to the physical drive
-powershell -NoProfile -ExecutionPolicy Bypass -Command ^
-  "$driveLetter = '%USB_DRIVE%';" ^
-  "$imagePath = '%~dp0%LOCAL_BIN%';" ^
-  "$disk = Get-Partition -DriveLetter $driveLetter | Get-Disk;" ^
-  "if (-not $disk) { Write-Host '[ERROR] Could not find disk for drive letter' $driveLetter; exit 1 }" ^
-  "$diskNumber = $disk.Number;" ^
-  "Write-Host 'Writing image to PhysicalDrive' $diskNumber '...';" ^
-  "$srcStream = [System.IO.File]::OpenRead($imagePath);" ^
-  "$destHandle = [System.IO.File]::OpenWrite('\\\\.\\PhysicalDrive' + $diskNumber);" ^
-  "$buffer = New-Object byte[] 1048576;" ^
-  "$totalBytes = $srcStream.Length;" ^
-  "$written = 0;" ^
-  "while (($read = $srcStream.Read($buffer, 0, $buffer.Length)) -gt 0) {" ^
-  "  $destHandle.Write($buffer, 0, $read);" ^
-  "  $written += $read;" ^
-  "  Write-Progress -Activity 'Writing image' -Status ('{0:N0} / {1:N0} MB' -f ($written/1MB), ($totalBytes/1MB)) -PercentComplete (($written / $totalBytes) * 100);" ^
-  "}" ^
-  "$srcStream.Close();" ^
-  "$destHandle.Close();" ^
-  "Write-Host 'Done!';"
-
+echo [1/3] Copying image to temporary system storage to bypass file locks...
+set "TEMP_BIN=%TEMP%\shimboot_temp.bin"
+copy /Y "%LOCAL_BIN%" "%TEMP_BIN%" >nul
 if errorlevel 1 (
-    echo [ERROR] Failed to write image.
+    echo [ERROR] Failed to copy image to temp folder. Check disk space.
     pause
     exit /b 1
 )
 
+echo [2/3] Generating temporary PowerShell script...
+set "PS_SCRIPT=%TEMP%\flash_usb.ps1"
+
+:: Create the PowerShell script file
+echo param([string]$DriveLetter, [string]$ImagePath) > "%PS_SCRIPT%"
+echo $ErrorActionPreference = 'Stop' >> "%PS_SCRIPT%"
+echo try { >> "%PS_SCRIPT%"
+echo     Write-Host 'Finding physical disk for drive' $DriveLetter... >> "%PS_SCRIPT%"
+echo     $disk = Get-Partition -DriveLetter $DriveLetter -ErrorAction Stop ^| Get-Disk >> "%PS_SCRIPT%"
+echo     $diskNumber = $disk.Number >> "%PS_SCRIPT%"
+echo     Write-Host 'Dismounting volume to release Windows locks...' >> "%PS_SCRIPT%"
+echo     Dismount-Volume -DriveLetter $DriveLetter -Force -ErrorAction SilentlyContinue >> "%PS_SCRIPT%"
+echo     Write-Host 'Writing image to PhysicalDrive' $diskNumber '...' >> "%PS_SCRIPT%"
+echo     $srcStream = [System.IO.File]::OpenRead($ImagePath) >> "%PS_SCRIPT%"
+echo     $destHandle = [System.IO.File]::OpenWrite('\\.\PhysicalDrive' + $diskNumber) >> "%PS_SCRIPT%"
+echo     $buffer = New-Object byte[] 1048576 >> "%PS_SCRIPT%"
+echo     $totalBytes = $srcStream.Length >> "%PS_SCRIPT%"
+echo     $written = 0 >> "%PS_SCRIPT%"
+echo     while (($read = $srcStream.Read($buffer, 0, $buffer.Length)) -gt 0) { >> "%PS_SCRIPT%"
+echo         $destHandle.Write($buffer, 0, $read) >> "%PS_SCRIPT%"
+echo         $written += $read >> "%PS_SCRIPT%"
+echo         Write-Progress -Activity 'Writing image' -Status ('{0:N0} / {1:N0} MB' -f ($written/1MB), ($totalBytes/1MB)) -PercentComplete (($written / $totalBytes) * 100) >> "%PS_SCRIPT%"
+echo     } >> "%PS_SCRIPT%"
+echo     Write-Host 'Success!' -ForegroundColor Green >> "%PS_SCRIPT%"
+echo } catch { >> "%PS_SCRIPT%"
+echo     Write-Host 'ERROR: ' $_.Exception.Message -ForegroundColor Red >> "%PS_SCRIPT%"
+echo     Write-Host 'Make sure the drive is not in use by any other program.' -ForegroundColor Yellow >> "%PS_SCRIPT%"
+echo } finally { >> "%PS_SCRIPT%"
+echo     if ($null -ne $srcStream) { $srcStream.Close() } >> "%PS_SCRIPT%"
+echo     if ($null -ne $destHandle) { $destHandle.Close() } >> "%PS_SCRIPT%"
+echo } >> "%PS_SCRIPT%"
+
+echo [3/3] Flashing drive %USB_DRIVE%:...
+echo.
+powershell -NoProfile -ExecutionPolicy Bypass -File "%PS_SCRIPT%" -DriveLetter "%USB_DRIVE%" -ImagePath "%TEMP_BIN%"
+
+:: Cleanup
+if exist "%TEMP_BIN%" del /F /Q "%TEMP_BIN%"
+if exist "%PS_SCRIPT%" del /F /Q "%PS_SCRIPT%"
+
 echo.
 echo ===================================================
-echo   FLASH COMPLETE
-echo   You can now copy your scripts onto the USB drive.
+echo   FLASH PROCESS FINISHED
+echo   You can now copy your scripts (firmware-util.sh, etc.) onto the USB drive.
 echo ===================================================
 pause
