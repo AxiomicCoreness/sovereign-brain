@@ -2,7 +2,7 @@
 setlocal enabledelayedexpansion
 
 :: =====================================================================
-:: AUTO-ELEVATE TO ADMINISTRATOR
+:: 1. AUTO-ELEVATE TO ADMINISTRATOR (Bypasses manual right-click lock)
 :: =====================================================================
 net session >nul 2>&1
 if %errorLevel% neq 0 (
@@ -12,11 +12,14 @@ if %errorLevel% neq 0 (
 )
 
 echo ===================================================
-echo   Chromebook Shimboot Local USB Direct Writer
+echo   Chromebook Shimboot Direct USB Writer
 echo   (Auto-Elevated + Force Disk Offline)
 echo ===================================================
 echo.
 
+:: =====================================================================
+:: 2. FILE VERIFICATION (From your corrected snippet)
+:: =====================================================================
 set "LOCAL_BIN=shimboot_snappy.bin"
 
 if not exist "%LOCAL_BIN%" (
@@ -26,10 +29,23 @@ if not exist "%LOCAL_BIN%" (
     exit /b 1
 )
 
+for %%A in ("%LOCAL_BIN%") do set "FILE_SIZE=%%~zA"
+if %FILE_SIZE% LSS 1000000 (
+    echo [ERROR] %LOCAL_BIN% appears to be corrupted or too small ^(%FILE_SIZE% bytes^).
+    pause
+    exit /b 1
+)
+
+echo Found local file: %LOCAL_BIN% (Size: %FILE_SIZE% bytes)
+echo.
+
 set /p USB_DRIVE="Enter your USB drive letter (e.g., D): "
 :: Strip the colon if the user typed it
 set "USB_DRIVE=%USB_DRIVE::=%"
 
+:: =====================================================================
+:: 3. DIRECT FLASH PROCESS (Bypasses Windows Locks)
+:: =====================================================================
 echo.
 echo [1/3] Copying image to temporary system storage to bypass file locks...
 set "TEMP_BIN=%TEMP%\shimboot_temp.bin"
@@ -84,12 +100,13 @@ if exist "%PS_SCRIPT%" del /F /Q "%PS_SCRIPT%"
 echo.
 echo ===================================================
 echo   FLASH PROCESS FINISHED
-echo   You can now copy your scripts onto the USB drive.
+echo   Please manually copy your MrChromebox scripts 
+echo   (firmware-util.sh, etc.) to the USB drive now.
 echo ===================================================
 echo.
 
 :: =====================================================================
-:: APPENDED PYTHON CODE EXECUTION
+:: 4. APPENDED PYTHON CODE EXECUTION
 :: =====================================================================
 echo ===================================================
 echo   PYTHON SETUP: Installing llama-cpp-python
