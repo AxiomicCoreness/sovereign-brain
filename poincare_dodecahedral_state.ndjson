@@ -1,0 +1,1 @@
+{"attached_nodes": ["frb_name_seal", "lattice_48", "canonical_json"], "geometry": {"fundamental_group": "binary icosahedral", "type": "Poincare dodecahedral", "volume_scaling": "phi^-12"}, "invariants": {"flux_cutoff": 0.0031056200151418573, "phase_lock": 202.6, "phi": 1.618033988749895, "pisano_10": 60, "witness": "9100"}, "seal": "POINCARE_PISANO_9100", "version": "9100"}

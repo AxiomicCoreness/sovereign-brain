@@ -1,0 +1,33 @@
+{
+  "title": "AxiomicCoreness — AKLT Spin-1 Symbolic Algebra & Universal Constant Network",
+  "upload_type": "software",
+  "description": "Track A symbolic mathematics (AKLT spin-1 two-site algebra, π₂ projector, R^α rotation operators, 144D extension) with SymPy exact verification, I Ching numerology map, and fail-closed repository integrity gate.",
+  "creators": [
+    {
+      "name": "Clarke Yoursa Tee Luminara Atlas",
+      "affiliation": "MrTeanotCoffee",
+      "type": "personal"
+    }
+  ],
+  "license": "MIT",
+  "keywords": [
+    "AKLT",
+    "spin-1",
+    "projector",
+    "SymPy",
+    "symbolic algebra",
+    "VBS",
+    "decoherence-free subspace"
+  ],
+  "version": "1.0.0",
+  "access_right": "open",
+  "language": "eng",
+  "communities": [],
+  "related_identifiers": [
+    {
+      "identifier": "https://atomgit.com/ClarkeYoursaTee/AxiomicCoreness",
+      "relation": "isSourceHostedAt",
+      "resource_type": "software"
+    }
+  ]
+}

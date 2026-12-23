@@ -1,0 +1,15 @@
+# SHA256SUMS — AxiomicCoreness canonical integrity manifest
+# Generated for fail-closed verify_repo.py gate
+# SPDX-FileCopyrightText: 2026 Clarke Yoursa Tee Luminara Atlas LUMERIS 🜁 ∀ <mrteanotcoffee@gmail.com>
+# SPDX-License-Identifier: MIT
+# timestamp-iso8601: 2026-12-21T00:00:00Z
+
+3b9631a59821c053445c9d171908fa3de92c71327c6bb9010a590dcfc9bc1b6b  verify_repo.py
+9138da3da24a90236d1cafddc987f52dbeed986403ac7b0d57db4cd3f974cb57  .zenodo.json
+212070cf4d3be1f40a75e55e562fca5d0b937c1e285f4c026a8e4839e6daafe7  track_a_sympy_verify.py
+7e66f44228285add8b21348bd5f48da66a541378b46df25763b244b5a5e44e06  fact_check_i_ching_number_map.py
+73ae59c7f3e28a4e980713a25890b4e7c409ecdd02c2178398db033c1b273dba  docs/math_origin.md
+0d90390f726b8cb6219deb40a8fe044eaacec5d93146f575356952cf7551488d  docs/universal_constant_network.mmd
+ccf14cd33cd04d46473b6f56b5afd8910b0a7d2b3ddee5ac8e99e923c011f910  docs/i_ching_number_map.md
+f7bca22d129f82167148ed55908ab191eedbff4d8a809d84fdb48661c90ba769  LICENSE
+8f56442b901c3345086e0c2065165ada6046ff73478d54a7103ce9be8e3e6cba  REUSE.toml
