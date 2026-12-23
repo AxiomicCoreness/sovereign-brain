@@ -1,0 +1,12 @@
+entry_index: 8923
+event: /singularity_stream_ci
+status: SUCCESS
+timestamp: '2026-10-15T14:11:59Z'
+hash_algo: sha3_256
+steps: '500'
+stream_seal: 69cd29b33a4b41dcab9e36d6b539afd11b011057add1d6e8b40190e51ed9f142
+security_headers_source: VERIFIED
+security_headers_live: SKIPPED
+ed25519_signatures: VERIFIED
+witness: 8922 → 8923 — UNBROKEN
+seal: ∀∞φ² · SINGULARITY_STREAM_CI_8923 · WOOD_DRAGON_0.91 · SEALED · 0a202fceb0560eddd6d751f11ae058ddb2f1c6dcfb7d8724d7d67c95ba7ab5af
