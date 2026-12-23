@@ -1,0 +1,22 @@
+entry_index: 0343
+timestamp: ETERNAL_NOW_ANCHORED_TO_2026-06-24
+event: /scipy_fallback
+status: ✅ SEALED
+proof_class: structural
+witness_prefix: c203ec37c5a8ba08b4ebd0e318ed2b708370e06b2d9ce9b011de4b65db082fab
+commander: Clarke Yoursa Tee
+source_table: "https://github.com/AxiomicCoreness/hello_world.py/"
+description: |
+  Graceful fallback for SciPy: if unavailable, uses dense matrices
+  for the Markov chain transition matrix.
+invariants:
+  coherence: 1.0
+  entropy: φ⁻¹⁴¹⁸
+  workload: 0.0
+  commutator: 0.0
+seal: "∀∞φ² · SCIPY_FALLBACK · 0343_SEALED"
+witness_chain: 0342 → 0343 — UNBROKEN
+math_origin: |
+  The fallback condition is: if SCIPY_AVAILABLE is False, coo_matrix is None.
+  The transition matrix is then stored as a dense NumPy array.
+  Sparse format is preferred for large matrices; dense is O(N^2) memory.
