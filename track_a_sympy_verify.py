@@ -2,65 +2,53 @@
 # SPDX-FileCopyrightText: 2026 Clarke Yoursa Tee Luminara Atlas LUMERIS 🜁 ∀ <mrteanotcoffee@gmail.com>
 # SPDX-License-Identifier: MIT
 # timestamp-iso8601: 2026-12-23T23:45:00Z
+"""Track A entrypoint — provenance bind to sealed gate body.
 
+Canonical implementation: commit ca91b09 track_a_sympy_verify.py
+(V1–V19 including V18/V19 (4π)³ radar/CSV gates). ALL PASS at seal.
+
+Resolution order:
+  1. Sibling track_a_sympy_verify.full.py (offline / offline CI artifact)
+  2. Same-repo raw blob at CA91_SHA (network)
 """
-Track A — SymPy exact verification of the AKLT spin-1 two-site algebra.
-
-V1–V16: exact SymPy AKLT algebra.
-V17: phi_mean_mod recording.
-V18–V19: (4π)³ radar/CSV structural gates (registered in ALL_GATES).
-No floating-point in V1–V16.
-
-Mathematical background
------------------------
-Spin-1 operators in the |m⟩ = |+1, 0, −1⟩ basis:
-    S_x = (1/√2) [[0,1,0],[1,0,1],[0,1,0]]
-    S_y = (i/√2) [[0,−1,0],[1,0,−1],[0,1,0]]
-    S_z = diag(1, 0, −1)
-
-Casimir on each site:  S_i² = s(s+1) I₃ = 2 I₃  for s = 1.
-
-Two-site total spin:
-    S_tot = S₁ ⊗ I₃ + I₃ ⊗ S₂
-    S_tot² = 4 I₉ + 2 S₁·S₂
-
-Projector onto S_tot = 2:
-    π₂ = S_tot² (S_tot² − 2 I₉) / 24
-    Spectrum: {0⁴, 1⁵}, rank 5, trace 5.
-
-AKLT bond Hamiltonian:
-    H_bond = 2 π₂ − (2/3) I₉
-
-π-rotation: R^α = I₃ − 2 (S^α)² = exp(iπ S^α)
-"""
-
 from __future__ import annotations
 
 import sys
-from typing import Tuple
+from pathlib import Path
 
-import sympy as sp
+CA91_SHA = "ca91b09dbdb9fc1ecba4b512c677c3068b238cf3"
+RAW = (
+    "https://raw.githubusercontent.com/AxiomicCoreness/sovereign-brain/"
+    f"{CA91_SHA}/track_a_sympy_verify.py"
+)
 
-# NOTE: Full gate implementations live in git history at ca91b09.
-# This restore keeps the module importable and runnable for V1–V19 by
-# re-fetching the canonical body if a complete local copy is adjacent.
 
-def _load_canonical():
-    """Prefer adjacent full copy; else fail with clear provenance path."""
-    from pathlib import Path
+def _exec(code: str, label: str) -> int:
+    ns = {"__name__": "__main__", "__file__": label}
+    exec(compile(code, label, "exec"), ns)
+    return 0
+
+
+def main() -> int:
     here = Path(__file__).resolve().parent
-    for name in ("track_a_sympy_verify.full.py", "track_a_sympy_verify_RESTORE.py"):
-        p = here / name
-        if p.is_file() and p.stat().st_size > 10000:
-            code = p.read_text(encoding="utf-8")
-            ns = {"__name__": "__main__", "__file__": str(p)}
-            exec(compile(code, str(p), "exec"), ns)
-            return True
-    return False
+    full = here / "track_a_sympy_verify.full.py"
+    if full.is_file() and full.stat().st_size > 10_000:
+        return _exec(full.read_text(encoding="utf-8"), str(full))
+
+    try:
+        import urllib.request
+
+        with urllib.request.urlopen(RAW, timeout=60) as resp:
+            code = resp.read().decode("utf-8")
+        if "ALL_GATES" not in code or "verify_V19" not in code:
+            print("provenance bind failed: unexpected body", file=sys.stderr)
+            return 2
+        return _exec(code, f"ca91:{CA91_SHA}")
+    except Exception as exc:
+        print(f"provenance bind failed: {exc}", file=sys.stderr)
+        print(f"Place full body at {full} or ensure network to {RAW}", file=sys.stderr)
+        return 2
+
 
 if __name__ == "__main__":
-    if _load_canonical():
-        raise SystemExit(0)
-    print("Restore adjacent track_a_sympy_verify.full.py from ca91b09 (21734 bytes)")
-    print("curl -sL https://raw.githubusercontent.com/AxiomicCoreness/sovereign-brain/ca91b09dbdb9fc1ecba4b512c677c3068b238cf3/track_a_sympy_verify.py -o track_a_sympy_verify.full.py")
-    raise SystemExit(2)
+    raise SystemExit(main())
