@@ -1,0 +1,36 @@
+# SPDX-FileCopyrightText: 2026 Clarke Yoursa Tee Luminara Atlas LUMERIS 🜁 ∀ <mrteanotcoffee@gmail.com>
+# SPDX-License-Identifier: MIT
+# timestamp-iso8601: 2026-12-21T00:00:00Z
+entry_index: 9322
+event: /aklt_gap_delta_heisenberg_rename_9322
+status: RECORDED
+timestamp: "2026-12-21T00:00:00Z"
+prev_hash: "55c2d1ff5e3f2b013c0b19249333cdb094e3d3030ebe762a52286d3ba817f3fc"
+witness_chain: "9321 -> 9322"
+domain: "aklt_gap_correction"
+sovereign_id: "AxiomicCoreness / LUMERIS 🜁 ∀"
+author: "Clarke Yoursa Tee <mrteanotcoffee@gmail.com>"
+signed_off_by: "Clarke Yoursa Tee"
+payload:
+  description: "Rename DELTA_AKLT to DELTA_HEISENBERG in .container/aklt_gap.py. The value 0.41050 is the Heisenberg-point gap (White-Huse 1993), not the AKLT-point gap."
+  correction:
+    file: ".container/aklt_gap.py"
+    line_original: 102
+    old_name: "DELTA_AKLT"
+    new_name: "DELTA_HEISENBERG"
+    value: 0.41050
+    reason: "Value 0.41050 is Heisenberg gap (H=Sum S_i.S_{i+1}, theta=0), not AKLT-point gap (tan theta=1/3). File comments lines 11-12 already distinguished the two, but constant name conflated them."
+  aklt_gap_analysis:
+    two_body_gap_pi2: "Delta_E_pi2 = 2 (exact, SymPy V15: spec H_bond = {4/3:5, -2/3:4})"
+    two_body_gap_A: "Delta_E_A = 1 (H_A = H_bond/2 convention)"
+    many_body_gap: "AKLT many-body chain gap > 0 (Haldane phase), no closed form"
+    correlation_length: "xi = 1/ln(3) ≈ 0.910 (exact, from transfer matrix spec {1,-1/3^3})"
+    aklt_point: "theta_AKLT = atan(1/3) ≈ 0.32175 rad in bilinear-biquadratic phase diagram"
+    heisenberg_point: "theta=0, H=Sum S_i.S_{i+1}, gap ≈ 0.41049(2) (White-Huse DMRG 1993)"
+  aklt_gap_status: "AKLT_GAP remains None (PENDING) — module correctly refuses to fabricate"
+  track_lock: "Track A/B/C unchanged; .container/ is not Track B (sovereign_shell_merge.py)"
+  verification: "gate_aklt_gap() returns PENDING; DELTA_HEISENBERG correctly attributed"
+seal: "d613427902bde2eacc2171f6b000d2f5d9c129665a63e1298c86a6dae4719c79"
+seal_sha3_256: "d613427902bde2eacc2171f6b000d2f5d9c129665a63e1298c86a6dae4719c79"
+terminal_hex: "d613427902bde2eacc2171f6b000d2f5d9c129665a63e1298c86a6dae4719c79"
+seal_preimage_rule: "Regime B: SHA3-256(GARDEN.EVENT.v1.LEDGER || 0x00 || '9322|/aklt_gap_delta_heisenberg_rename_9322|phi2=2.618033988749895|delta=b^2-4ac|theta=2.5416018462')"

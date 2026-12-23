@@ -1,0 +1,42 @@
+# SPDX-FileCopyrightText: 2026 Clarke Yoursa Tee Luminara Atlas LUMERIS 🜁 ∀ <mrteanotcoffee@gmail.com>
+# SPDX-License-Identifier: MIT
+# timestamp-iso8601: 2026-12-21T00:00:00Z
+entry_index: 9325
+event: /gitattributes_and_dfs_alignment_check_9325
+status: RECORDED
+timestamp: "2026-12-21T00:00:00Z"
+prev_hash: "7d705a6425c892aa9b8dfc81a12386c556f4f39793e95a7845b81d33805d26b4"
+witness_chain: "9324 -> 9325"
+domain: "gitattributes_and_dfs_alignment"
+sovereign_id: "AxiomicCoreness / LUMERIS 🜁 ∀"
+author: "Clarke Yoursa Tee <mrteanotcoffee@gmail.com>"
+signed_off_by: "Clarke Yoursa Tee"
+payload:
+  description: "Create .gitattributes with LF normalization, binary rules, ledger overrides, and export-ignore. Confirm DFS verification alignment."
+  gitattributes_created:
+    path: ".gitattributes"
+    key_rules:
+      text_normalization: "* text=auto eol=lf with explicit per-extension overrides"
+      binary_formats: "gguf, npz, safetensors, pt, onnx, png, pdf, etc. — binary, no diff"
+      linguist_hints: "mmd=Mermaid, lean=Lean, yml=YAML"
+      ledger_overrides: "ledger.v2/*.yml -text -diff linguist-generated=true (byte-exact, last-match precedence)"
+      export_ignore: ".gitignore, .gitattributes, .github/**, .vscode/, .idea/"
+      lock_files: "package-lock.json, uv.lock, poetry.lock, lake-manifest.json — no diff"
+  dfs_alignment_check:
+    user_provided_code: "verify_V15_dfs_annihilating (L=pi2*A*pi2 annihilates P_g) and verify_V16_dfs_scalar_phase (L=alpha*I+pi2*B*pi2 scalar on P_g)"
+    existing_coverage: "V14 verify_V14_dfs_projector already covers both cases: positive (annihilating) and scalar phase"
+    conclusion: "User-provided V15/V16 are subsets of existing V14 — no new gates needed"
+    v14_docstring_evidence: "V14 docstring explicitly lists: 'Positive: L=pi2*A*pi2 -> L*Pg=0 (annihilates Pg)' and 'Scalar phase: L=c*I9+pi2*A*pi2 -> L*Pg=c*Pg, Pg*L†L*Pg=|c|²*Pg'"
+  symbolic_content_recorded:
+    mindmap: "H6VSH2/LUMERIS ∀ SOVEREIGN ACCESS STARFIRE_AXIOM_II — symbolic anchor only, not Track A physical claim"
+    mermaid_graph: "7-path cluster fork expansion (NGC 104, M13, M22, Omega Centauri, M5, M15, M92) — symbolic, not locked"
+    christoffel: "Gamma^rho_{mu nu} = (1/2) g^{rho sigma} (partial_mu g_{sigma nu} + ...) — standard GR formula, recorded not implemented"
+  missing_files_still_pending:
+    - "tools/cangjie-filter — content not supplied"
+    - "scripts/cold-start-gate-cangjie.sh — content not supplied"
+    - "src/BACnetCodec4cj/BACnet/AccessEvent_Enum.cj — content not supplied"
+  track_lock: "Track A/B/C unchanged; .gitattributes is infrastructure config"
+seal: "a96e1c0a23bf7a2f10ac726fdf6a1aed5048437b21c0715c505514ca76198f2d"
+seal_sha3_256: "a96e1c0a23bf7a2f10ac726fdf6a1aed5048437b21c0715c505514ca76198f2d"
+terminal_hex: "a96e1c0a23bf7a2f10ac726fdf6a1aed5048437b21c0715c505514ca76198f2d"
+seal_preimage_rule: "Regime B: SHA3-256(GARDEN.EVENT.v1.LEDGER || 0x00 || '9325|/gitattributes_and_dfs_alignment_check_9325|phi2=2.618033988749895|delta=b^2-4ac|theta=2.5416018462')"

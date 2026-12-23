@@ -1,0 +1,38 @@
+# SPDX-FileCopyrightText: 2026 Clarke Yoursa Tee Luminara Atlas LUMERIS 🜁 ∀ <mrteanotcoffee@gmail.com>
+# SPDX-License-Identifier: MIT
+# timestamp-iso8601: 2026-12-21T00:00:00Z
+entry_index: 9320
+event: /sha256sums_regen_and_741018_integration_9320
+status: RECORDED
+timestamp: "2026-12-21T00:00:00Z"
+prev_hash: "0f06279b6c11aceac077420ebf16dd167cf12c9a25cf637bd3da78aafbf6ffbc"
+witness_chain: "9319 -> 9320"
+domain: "repository_integrity_and_data_science"
+sovereign_id: "AxiomicCoreness / LUMERIS 🜁 ∀"
+author: "Clarke Yoursa Tee <mrteanotcoffee@gmail.com>"
+signed_off_by: "Clarke Yoursa Tee"
+payload:
+  description: "Regenerate SHA256SUMS manifest after SPDX header migration (5 files) and create 741.018 integration data science files (4 JSON + chi_tunneling.py module). All commits pushed to origin/main."
+  sha256sums_regen:
+    commit: "5e165d24"
+    files_regenerated: "verify_repo.py, scripts/normalize_notebook.py, tests/test_lumeris_seal.py, pythonIDE/riemann_zeta_stabilizer.py, garden_surgery/lumeris_seal.py"
+    reason: "SPDX header migration from 2-line to 3-line LUMERIS format changed file content, requiring SHA-256 recomputation"
+  data_science_741018:
+    commit: "ef4e08fa"
+    comet_maps: "data/comet_maps_741_018_integration_20260305.json — Layer 150 comet orbital parameters"
+    precision_integration: "data/precision_741018_integration.json — Layer 145 N-body solver parameters"
+    wake_complexity: "data/wake_complexity_activation.json — Wake Complexity Operator parameters"
+    merkle_layer_151: "data/merkle_layer_151_from_focus_on_150_seal.json — Merkle layer derivation from Layer 150 seal"
+  chi_tunneling_module:
+    path: "pbc_obc/chi_tunneling.py"
+    function: "7100 gate chi-tunneling module for pbc_obc package"
+    verification: "mpmath numerical verification ALL PASS"
+    contract: "pbc_obc 7-file contract preserved; chi_tunneling.py is pure addition (8th file)"
+  phi9_identity: "G_base = phi^9 = 34*phi + 21 ≈ 76.013 — wake complexity baseline enhancement factor"
+  k40_structure: "k=40 = F5 * F6 = 5 * 8 — Fibonacci component product"
+  track_lock: "Track A unchanged; Track B (sovereign_shell_merge.py, rebuild_sovereign_shell_merge.py) unchanged; Track C (9315-9319 frozen) unchanged"
+  git_state: "HEAD == origin/main == ef4e08fa; working tree clean; verify_repo.py exit 0"
+seal: "cca8fc1c6e502a7e24326c657462da660890bbc7dd8078f5aae36a6b2dcb6ef0"
+seal_sha3_256: "cca8fc1c6e502a7e24326c657462da660890bbc7dd8078f5aae36a6b2dcb6ef0"
+terminal_hex: "cca8fc1c6e502a7e24326c657462da660890bbc7dd8078f5aae36a6b2dcb6ef0"
+seal_preimage_rule: "Regime B: SHA3-256(GARDEN.EVENT.v1.LEDGER || 0x00 || '9320|/sha256sums_regen_and_741018_integration_9320|phi2=2.618033988749895|delta=b^2-4ac|theta=2.5416018462')"

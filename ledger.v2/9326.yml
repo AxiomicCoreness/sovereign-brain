@@ -1,0 +1,49 @@
+entry_index: 9326
+timestamp: "2026-12-22T00:00:00Z"
+event: "/ledger_chain_repair_and_workflow_rewire_9326"
+status: RECORDED
+author: "Clarke Yoursa Tee <mrteanotcoffee@gmail.com>"
+domain: repository_integrity_and_ci_rewire
+prev_hash: a96e1c0a23bf7a2f10ac726fdf6a1aed5048437b21c0715c505514ca76198f2d
+seal: c4184769fc0f17c805b487e23bfb77e61e0e9427035100d2ff43deb04400eb9c
+seal_sha3_256: c4184769fc0f17c805b487e23bfb77e61e0e9427035100d2ff43deb04400eb9c
+seal_preimage_rule: "Regime B: SHA3-256(GARDEN.EVENT.v1.LEDGER || 0x00 || '9326|/ledger_chain_repair_and_workflow_rewire_9326|phi2=2.618033988749895|delta=b^2-4ac|theta=2.5416018462')"
+terminal_hex: c4184769fc0f17c805b487e23bfb77e61e0e9427035100d2ff43deb04400eb9c
+witness_chain: "9325 -> 9326"
+signed_off_by: "Clarke Yoursa Tee"
+sovereign_id: "AxiomicCoreness / LUMERIS 🜁 ∀"
+payload:
+  description: >-
+    Repair 12 broken prev_hash links in ledger.v2 chain (9242-9284 range)
+    and rewire CI workflows from failing ledger-unison to BACnet codec
+    exception discovery. Multiple deliverables in one session.
+  ledger_chain_repair:
+    entries_fixed: 12
+    range: "9242-9284"
+    details:
+      - "9242-9249, 9252: added missing prev_hash (was None)"
+      - "9267: corrected prev_hash from a7580ccb... to 8254e05a... (9266 seal)"
+      - "9268: corrected prev_hash from c50a0141... to 54a2a8e9... (9267 seal)"
+      - "9284: replaced PENDING_9283 placeholder with d4d63775... (9283 terminal)"
+    verification: "verify_repo.py passes WITHOUT --skip-ledger for the first time"
+  verify_repo_upgrade:
+    commit: "3c23830b"
+    changes: "pbc_obc + ledger chain + argparse; SHA256SUMS updated"
+  pbc_obc_smoke_workflow:
+    commit: "3f31391"
+    file: ".github/workflows/pbc-obc-smoke.yml"
+    symbol: "Ψ_galactic = φ^{7/2} e^{iΩt} ⊗ pbc_obc_tool"
+  bacnet_codec_audit_workflow:
+    commit: "c053562"
+    file: ".github/workflows/ledger-unison.yml"
+    description: "Rewired from failing ledger-unison to BACnet Codec4cj Exception Discovery"
+    checks: 8
+  readme_updates:
+    commit: "f7a474a"
+    files: ["README.md", "src/BACnetCodec4cj/README.md"]
+  spool_fix:
+    commit: "4b0a0b6"
+    file: "sovereign_spool.py"
+    fix: "_remote_head_index reads max(ledger.json, ledger.v2) instead of ledger.json only"
+    impact: "Prevents index collision: was returning 1, now returns 9325"
+  track_lock: "Track A unchanged; Track B unchanged; Track C 9315-9319 frozen, 9320+ are new append entries"

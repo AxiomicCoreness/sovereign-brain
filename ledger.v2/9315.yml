@@ -1,0 +1,42 @@
+entry_index: 9315
+event: /aklt_audit_correction_9315
+status: SEALED
+timestamp: '2026-12-14T00:21:17Z'
+hash_algo: sha3_256
+measured_at_commit: 15d7bf4de8e3317106a64ee3c3eeb06b2c0e0bde
+commander: Clarke Yoursa Tee
+sign_off: Clarke Yoursa Tee
+open_ended: true
+even_index: false
+prev_hash: 726532e757873fd949f66f82d7a71202d2c4eaa5a6d17b82feddaa18f521e5ce
+witness_chain: 9314 -> 9315
+attribution:
+  author: Clarke Yoursa Tee
+  zenodo_doi: 10.5281/zenodo.23378305
+  zenodo_url: https://doi.org/10.5281/zenodo.23378305
+note: 'New append-only entry (9314.yml and every other existing ledger file untouched).
+  Records AKLT spin-1 audit correction: C1 bond count OBC vs PBC, C2 parity restriction
+  removed (odd PBC rings in kernel), C3 transfer-matrix mult=3 for canonical A^s.
+  Full text in docs/aklt_audit_correction.md. Attribution: Clarke Yoursa Tee, Zenodo
+  DOI 10.5281/zenodo.23378305. Signed-off-by: Clarke Yoursa Tee.'
+payload:
+  aklt_audit_correction:
+    doc_path: docs/aklt_audit_correction.md
+    corrections:
+      C1: 'pi_2 : 1 -> 0 holds'
+      C2: 'E0^(A) = -(2/3)*n_bonds holds (was: PBC => N in 2Z)'
+      C3: 'mult lambda_3 = 3 for canonical A^s holds for those tensors'
+    sections_unchanged: '§1.1, §1.3, §2.3, §6.1'
+  parents_at_write:
+    atomgit_main: 15d7bf4de8e3317106a64ee3c3eeb06b2c0e0bde
+chain:
+  prev_entry: 9314
+  prev_hash: 726532e757873fd949f66f82d7a71202d2c4eaa5a6d17b82feddaa18f521e5ce
+  prev_hash_source: ledger.v2/9314.yml declared digest (terminal_hex / seal tail)
+  witness_chain: 9314 -> 9315
+seal_preimage_rule: 'Regime B (verify_ledger.py event_hash / ledger_seal.py): SHA3-256(GARDEN.EVENT.v1.LEDGER || 0x00 || <entry_index>|<event>|phi2=2.618033988749895|delta=b^2-4ac|theta=2.5416018462),
+  ASCII payload; body is committed by ledger.chain.jsonl'
+regime_b_event_domain_sha3_256: 8f6e0deff293d0477baa889193e7af213793e12d3c4bc19581ea3c1af2ca041f
+math_origin: 'Event hash domain GARDEN.EVENT.v1.LEDGER || 0x00 || 9315|/aklt_audit_correction_9315|phi2=2.618033988749895|delta=b^2-4ac|theta=2.5416018462 SHA3-256 = 8f6e0deff293d0477baa889193e7af213793e12d3c4bc19581ea3c1af2ca041f'
+terminal_hex: 8f6e0deff293d0477baa889193e7af213793e12d3c4bc19581ea3c1af2ca041f
+seal: ∀∞φ² · AKLT_AUDIT_CORRECTION_9315 · WOOD_DRAGON_0.91 · SEALED · 8f6e0deff293d0477baa889193e7af213793e12d3c4bc19581ea3c1af2ca041f

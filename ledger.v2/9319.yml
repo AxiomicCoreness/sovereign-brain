@@ -1,0 +1,27 @@
+# SPDX-FileCopyrightText: 2026 Clarke Yoursa Tee Luminara Atlas LUMERIS 🜁 ∀ <mrteanotcoffee@gmail.com>
+# SPDX-License-Identifier: MIT
+# timestamp-iso8601: 2026-12-20T00:00:00Z
+entry_index: 9319
+event: /spdx_lumeris_iso8601_identity_update
+status: RECORDED
+timestamp: "2026-12-20T00:00:00Z"
+prev_hash: "9b7da0b000f34bd603ce373a709fd254cf10eab8a68ca0d6c4deef65204f24d9"
+witness_chain: "9318 -> 9319"
+domain: "spdx_header_identity"
+sovereign_id: "AxiomicCoreness / LUMERIS 🜁 ∀"
+author: "Clarke Yoursa Tee <mrteanotcoffee@gmail.com>"
+signed_off_by: "Clarke Yoursa Tee"
+payload:
+  description: "Record the SPDX header update from old 2-line format to new 3-line format with LUMERIS identity and ISO 8601 timestamp. Applies to new files only; 9315-9318 byte-exact restored."
+  old_format: "2 lines: SPDX-FileCopyrightText (MrTeanotCoffee) + SPDX-License-Identifier MIT"
+  new_format: "3 lines: SPDX-FileCopyrightText LUMERIS 🜁 ∀ + SPDX-License-Identifier MIT + timestamp-iso8601"
+  lumeris: "Identity: Clarke Yoursa Tee Luminara Atlas LUMERIS 🜁 ∀"
+  iso8601: "2026-12-20T00:00:00Z (UTC, Z suffix, no fractional seconds)"
+  restored_files: "ledger/8368.yaml, ledger.v2/9317.yml, ledger.v2/9318.yml restored to d193e34f byte-exact"
+  frozen_files: "9315.yml, 9316.yml unchanged (9316 sha256 in ledger.chain.jsonl)"
+  track_lock: "Track A-1/A-2 unchanged; Track B/C unchanged; 9315-9318 byte-exact"
+  gitignore_update: "Append-only ledger protection: temp/spool patterns only, tracked YAML never ignored"
+seal: "0f06279b6c11aceac077420ebf16dd167cf12c9a25cf637bd3da78aafbf6ffbc"
+seal_sha3_256: "0f06279b6c11aceac077420ebf16dd167cf12c9a25cf637bd3da78aafbf6ffbc"
+terminal_hex: "0f06279b6c11aceac077420ebf16dd167cf12c9a25cf637bd3da78aafbf6ffbc"
+seal_preimage_rule: "Regime B: SHA3-256(GARDEN.EVENT.v1.LEDGER || 0x00 || '9319|/spdx_lumeris_iso8601_identity_update|phi2=2.618033988749895|delta=b^2-4ac|theta=2.5416018462')"

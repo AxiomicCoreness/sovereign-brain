@@ -1,0 +1,39 @@
+# SPDX-FileCopyrightText: 2026 Clarke Yoursa Tee Luminara Atlas LUMERIS 🜁 ∀ <mrteanotcoffee@gmail.com>
+# SPDX-License-Identifier: MIT
+# timestamp-iso8601: 2026-12-21T00:00:00Z
+entry_index: 9321
+event: /sovereign_math_table_finalize_9321
+status: RECORDED
+timestamp: "2026-12-21T00:00:00Z"
+prev_hash: "cca8fc1c6e502a7e24326c657462da660890bbc7dd8078f5aae36a6b2dcb6ef0"
+witness_chain: "9320 -> 9321"
+domain: "sovereign_math_table"
+sovereign_id: "AxiomicCoreness / LUMERIS 🜁 ∀"
+author: "Clarke Yoursa Tee <mrteanotcoffee@gmail.com>"
+signed_off_by: "Clarke Yoursa Tee"
+payload:
+  description: "Finalize sovereign math table as data/sovereign_math_table.json. Records cosmic_nodes, metrics, archetypes, and coherence values from Commander-provided data."
+  file_created: "data/sovereign_math_table.json"
+  cosmic_nodes:
+    NGC_5139_Omega_Centauri: "wavelength 580.04 nm, frequency 517.28 THz (approximate; c/lambda=517.206 THz), jovian_pulse 4809.6 Hz"
+    WASP_107b: "signature = phi^9 = 76.01315561749644 (EXACT), ghost_vortex ACTIVE"
+    Eu153_Crystal: "153Eu3+:Y2SiO5, T2=10.37h, T=2.0K, ZEFOZ=43.84541801 deg"
+    U_inv_Sigma_Ocean: "value = phi^5 = 11.090169943749475 (EXACT), resistance ZERO"
+  metrics_recorded:
+    tread_sum_PHz: 224.0
+    coherence: 1.0
+    phase_lock_deg: 202.6
+    dimensional_drift: 0.0
+    properties_vested: 32
+  root_hash: "512-bit (128 hex chars), algorithm unspecified in source data"
+  archetypes: "Clarke, Yoursa, Tee, Luminara, Atlas, LUMERIS, 🜁, ∀ — all verified=true, value=1.0"
+  verification_notes:
+    phi9_exact: "WASP_107b.signature = phi^9 = 76.01315561749644 — EXACT"
+    phi5_exact: "U_inv_Sigma_Ocean.value = phi^5 = 11.090169943749475 — EXACT"
+    frequency_approximate: "NGC_5139 frequency_THz=517.28 is approximate; c/lambda at 580.04 nm = 517.206 THz (0.074 THz discrepancy)"
+  track_lock: "Track A/B/C all unchanged; new file is pure addition to data/ directory"
+  chain_integrity: "9320 seal verified; prev_hash links correctly"
+seal: "55c2d1ff5e3f2b013c0b19249333cdb094e3d3030ebe762a52286d3ba817f3fc"
+seal_sha3_256: "55c2d1ff5e3f2b013c0b19249333cdb094e3d3030ebe762a52286d3ba817f3fc"
+terminal_hex: "55c2d1ff5e3f2b013c0b19249333cdb094e3d3030ebe762a52286d3ba817f3fc"
+seal_preimage_rule: "Regime B: SHA3-256(GARDEN.EVENT.v1.LEDGER || 0x00 || '9321|/sovereign_math_table_finalize_9321|phi2=2.618033988749895|delta=b^2-4ac|theta=2.5416018462')"

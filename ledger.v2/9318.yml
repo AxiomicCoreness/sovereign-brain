@@ -1,0 +1,30 @@
+# SPDX-FileCopyrightText: 2026 Clarke Yoursa Tee Luminara Atlas (MrTeanotCoffee) <mrteanotcoffee@gmail.com>
+# SPDX-License-Identifier: MIT
+entry_index: 9318
+event: /v14_dfs_correction_and_track_a_full_16_gates_9318
+status: RECORDED
+timestamp: "2026-12-19T00:00:01Z"
+prev_hash: "c2726a9b23d637ff00b6b1eb23c1f790e99ceb02aed3d2b22dd7e038395bd8ad"
+witness_chain: "9317 -> 9318"
+domain: "track_a_sympy_verification"
+sovereign_id: "AxiomicCoreness / LUMERIS 🜁 ∀"
+author: "Clarke Yoursa Tee <mrteanotcoffee@gmail.com>"
+signed_off_by: "Clarke Yoursa Tee"
+payload:
+  description: "Correct V14 DFS ground-sector verification: old V14 tested a leak operator as a DFS pass (inverted). Replaced with proper positive (L=π₂Aπ₂, L*Pg=0, π₂L*Pg=0, L≠0), negative (L_neg=π₂APg, π₂L_neg*Pg≠0, L_neg≠0), and scalar-phase (c≠0) DFS checks. All 16 gates now pass."
+  v14_correction: "Old V14 used Aπ₂→0, π₂A→≠0 (pure leak operator) labeled as DFS PASS — inverted. New V14: positive L=π₂Aπ₂ annihilates Pg; negative L_neg=π₂APg leaks; scalar L=cI+π₂Aπ₂ satisfies L*Pg=c*Pg and Pg*L†LPg=|c|²Pg."
+  s_tot_sq_fix_confirmed: "4*I9 + 2*S1dotS2 (unchanged from 9317)"
+  gates_passed: "16/16"
+  v14_details:
+    positive_kills_ground: "L_pos*Pg = π₂Aπ₂(I₉-π₂) = 0"
+    positive_no_leak: "π₂*L_pos*Pg = 0"
+    positive_nontrivial: "L_pos ≠ 0"
+    negative_leaks: "π₂*L_neg*Pg = π₂A Pg ≠ 0"
+    negative_nontrivial: "L_neg ≠ 0"
+    scalar_phase: "L=cI+π₂Aπ₂: L*Pg=c*Pg, Pg*L†LPg=|c|²Pg"
+  supersedes_9317_digest: "9317 carried gates_passed=11/11 and pre-V14-correction digest; 9318 supersedes that trace with 16/16 gates and corrected V14."
+  sympy_version: "1.14.0"
+seal: "9b7da0b000f34bd603ce373a709fd254cf10eab8a68ca0d6c4deef65204f24d9"
+seal_sha3_256: "9b7da0b000f34bd603ce373a709fd254cf10eab8a68ca0d6c4deef65204f24d9"
+terminal_hex: "9b7da0b000f34bd603ce373a709fd254cf10eab8a68ca0d6c4deef65204f24d9"
+seal_preimage_rule: "Regime B: SHA3-256(GARDEN.EVENT.v1.LEDGER || 0x00 || '9318|/v14_dfs_correction_and_track_a_full_16_gates_9318|phi2=2.618033988749895|delta=b^2-4ac|theta=2.5416018462')"

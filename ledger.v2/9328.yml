@@ -1,0 +1,30 @@
+# SPDX-FileCopyrightText: 2026 Clarke Yoursa Tee Luminara Atlas LUMERIS 🜁 ∀ <mrteanotcoffee@gmail.com>
+# SPDX-License-Identifier: MIT
+# timestamp-iso8601: 2026-12-23T00:00:00Z
+entry_index: 9328
+event: /symlink_accessevent_enum_pipeline_scope_9328
+status: RECORDED
+timestamp: "2026-12-23T00:00:00Z"
+prev_hash: 81b6485783d0a7ee85f1de8eef87a7ae180c435ac9039570a6b4c66e80007887
+witness_chain: "9327 -> 9328"
+domain: "symlink_pipeline_sync"
+sovereign_id: "AxiomicCoreness / LUMERIS 🜁 ∀"
+author: "Clarke Yoursa Tee <mrteanotcoffee@gmail.com>"
+signed_off_by: "Clarke Yoursa Tee"
+payload:
+  description: "Create symlink from LIFRK4 Maven/Java pipeline scope to AccessEvent_Enum.cj, syncing AccessEvent enum with pipeline on every record."
+  symlink:
+    link_path: "src/main/java/com/fruitfly/brain/pipeline/AccessEvent_Enum.cj"
+    target: "src/BACnetCodec4cj/BACnet/AccessEvent_Enum.cj"
+    relative_target: "../../../../../../BACnetCodec4cj/BACnet/AccessEvent_Enum.cj"
+    purpose: "LIFRK4 pipeline scope references AccessEvent_Enum on every record; symlink keeps Cangjie BACnet enum in sync with Java pipeline"
+  pipeline_context:
+    java_pipeline_dir: "src/main/java/com/fruitfly/brain/pipeline/"
+    lifrk4_class: "src/main/java/com/fruitfly/brain/LIFRK4.java"
+    maven_artifact: "com.fruitfly:sovereign-brain:1.0.0-SOVEREIGN"
+    access_event_values: 14
+  track_lock: "Track A unchanged; Track B unchanged; Track C 9315-9319 frozen, 9320+ are new append entries"
+seal: "93cd60b731b39e2e04da02a6961682b26ee019e12676ef7e32290a1338a25780"
+seal_sha3_256: "93cd60b731b39e2e04da02a6961682b26ee019e12676ef7e32290a1338a25780"
+terminal_hex: "93cd60b731b39e2e04da02a6961682b26ee019e12676ef7e32290a1338a25780"
+seal_preimage_rule: "Regime B: SHA3-256(GARDEN.EVENT.v1.LEDGER || 0x00 || '9328|/symlink_accessevent_enum_pipeline_scope_9328|phi2=2.618033988749895|delta=b^2-4ac|theta=2.5416018462')"

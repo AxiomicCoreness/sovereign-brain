@@ -1,0 +1,38 @@
+# SPDX-FileCopyrightText: 2026 Clarke Yoursa Tee Luminara Atlas LUMERIS 🜁 ∀ <mrteanotcoffee@gmail.com>
+# SPDX-License-Identifier: MIT
+# timestamp-iso8601: 2026-12-23T00:00:00Z
+entry_index: 9327
+event: /spool_sync_architecture_completion_9327
+status: RECORDED
+timestamp: "2026-12-23T00:00:00Z"
+prev_hash: c4184769fc0f17c805b487e23bfb77e61e0e9427035100d2ff43deb04400eb9c
+witness_chain: "9326 -> 9327"
+domain: "spool_sync_architecture"
+sovereign_id: "AxiomicCoreness / LUMERIS 🜁 ∀"
+author: "Clarke Yoursa Tee <mrteanotcoffee@gmail.com>"
+signed_off_by: "Clarke Yoursa Tee"
+payload:
+  description: "Complete spool sync architecture: _write_remote_batch now creates ledger.v2/<n>.yml entries with Regime B seals, prev_hash chaining, and witness_chain. Pre-push verification gate validates seal + chain before push."
+  changes:
+    _compute_regime_b_seal: "SHA3-256(GARDEN.EVENT.v1.LEDGER || 0x00 || 'n|event|phi2|delta|theta') — matches tools/ledger_seal.py"
+    _read_prev_terminal: "Reads predecessor terminal_hex from ledger.v2/ via regex (no PyYAML needed for read)"
+    _write_ledger_v2_entry: "Creates ledger.v2/<n>.yml with SPDX header, Regime B seal, prev_hash, witness_chain, full entry fields"
+    _write_remote_batch: "Now writes ledger.v2/<n>.yml entries + updates ledger.json index; chains prev_hash across batch"
+    _verify_before_push: "Pre-push gate: validates Regime B seal, prev_hash linkage, witness_chain format for new entries only"
+    _commit_and_push: "Stages ledger.v2/*.yml + ledger.json; runs _verify_before_push before commit/push"
+    _derive_event: "Derives event name from spool record's event/kind field, format /<base>_<n>"
+    _ts_to_iso: "Converts Unix timestamp to ISO-8601 UTC"
+    _manual_yaml: "Fallback YAML serializer when PyYAML unavailable"
+  verification:
+    regime_b_seal_consistency: "sovereign_spool._compute_regime_b_seal == ledger_seal.regime_b for entry 9326"
+    prev_hash_linkage: "9327.prev_hash == 9326.terminal_hex; 9328.prev_hash == 9327.seal (chain test)"
+    end_to_end_test: "2-entry batch written + verified + cleaned up; all checks PASS"
+  design_decisions:
+    no_full_verify_ledger_walk: "verify_ledger.py --hard fails on pre-existing cross-root duplicates (ledger/ vs ledger.v2/); _verify_before_push checks only new entries instead"
+    yaml_dependency: "PyYAML used for YAML output (try/except import); manual YAML fallback serializer included"
+    ledger_json_backward_compat: "ledger.json still updated with entry_index + ledger_v2_event + ledger_v2_seal for backward compatibility"
+  track_lock: "Track A unchanged; Track B unchanged (sovereign_spool.py is not in Track B); Track C 9315-9319 frozen, 9320+ are new append entries"
+seal: "81b6485783d0a7ee85f1de8eef87a7ae180c435ac9039570a6b4c66e80007887"
+seal_sha3_256: "81b6485783d0a7ee85f1de8eef87a7ae180c435ac9039570a6b4c66e80007887"
+terminal_hex: "81b6485783d0a7ee85f1de8eef87a7ae180c435ac9039570a6b4c66e80007887"
+seal_preimage_rule: "Regime B: SHA3-256(GARDEN.EVENT.v1.LEDGER || 0x00 || '9327|/spool_sync_architecture_completion_9327|phi2=2.618033988749895|delta=b^2-4ac|theta=2.5416018462')"

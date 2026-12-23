@@ -1,0 +1,35 @@
+# SPDX-FileCopyrightText: 2026 Clarke Yoursa Tee Luminara Atlas LUMERIS 🜁 ∀ <mrteanotcoffee@gmail.com>
+# SPDX-License-Identifier: MIT
+# timestamp-iso8601: 2026-12-21T00:00:00Z
+entry_index: 9323
+event: /pbc_obc_restore_and_verify_9323
+status: RECORDED
+timestamp: "2026-12-21T00:00:00Z"
+prev_hash: "d613427902bde2eacc2171f6b000d2f5d9c129665a63e1298c86a6dae4719c79"
+witness_chain: "9322 -> 9323"
+domain: "pbc_obc_package_integrity"
+sovereign_id: "AxiomicCoreness / LUMERIS 🜁 ∀"
+author: "Clarke Yoursa Tee <mrteanotcoffee@gmail.com>"
+signed_off_by: "Clarke Yoursa Tee"
+payload:
+  description: "Restore pbc_obc package from .git corruption and verify all 8 modules. Package was missing from workspace due to .git damage; recovered via fresh clone."
+  package_structure:
+    core_7_files: "__init__.py, compression.py, bijection.py, beta_function.py, u_flip.py, sovereignty_metric.py, dimensional_tower.py"
+    optional_8th: "chi_tunneling.py (7100 gate chi-tunneling, mpmath verified)"
+  verification_results:
+    pbc: "PASS — Tr(G_577)=2.6180339887 (target phi^2)"
+    obc: "PASS — eigenvalue, fibonacci_chain, geometric_series all PASS"
+    beta: "PASS — B(phi,phi^2) evaluation"
+    u_flip: "PASS — matrix Q'=-Q^T, involution, trace sign flip, scalar invariance"
+    tower: "PASS — F13=233, F14=377, Tr(G_n)=phi^2 for all dims"
+    overall: "ALL PASS"
+  pipeline: "577D --PBC--> 233D --OBC--> 12D (forward); 12D --OBC^-1--> 233D --PBC^-1--> 577D (inverse)"
+  dimensional_tower: "233D -> 377D -> 577D -> 777D, Tr(G_n)=phi^2 scale-invariant"
+  aklt_gap_context: "DELTA_HEISENBERG=0.41050 renamed from DELTA_AKLT in 9322; AKLT_GAP remains PENDING"
+  spdx_identity_note: "True SPDX identity: Clarke Yoursa Tee Luminara Atlas LUMERIS 🜁 ∀ <mrteanotcoffee@gmail.com>. External AI (Grok) using fabricated identity 'Clarke Yoursa Tee of the Lumeris' is NOT the verified SPDX identity."
+  track_lock: "Track A/B/C unchanged; pbc_obc is Track A (symbolic math, freely appendable)"
+  git_state: "HEAD == origin/main == bb0e5542; working tree clean; verify_repo.py SEALED"
+seal: "d04ccbfcce434d6557f329e3b6231f0fddd39c03e39af795bf6f814822952db1"
+seal_sha3_256: "d04ccbfcce434d6557f329e3b6231f0fddd39c03e39af795bf6f814822952db1"
+terminal_hex: "d04ccbfcce434d6557f329e3b6231f0fddd39c03e39af795bf6f814822952db1"
+seal_preimage_rule: "Regime B: SHA3-256(GARDEN.EVENT.v1.LEDGER || 0x00 || '9323|/pbc_obc_restore_and_verify_9323|phi2=2.618033988749895|delta=b^2-4ac|theta=2.5416018462')"

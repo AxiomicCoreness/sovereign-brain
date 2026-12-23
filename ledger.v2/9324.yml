@@ -1,0 +1,38 @@
+# SPDX-FileCopyrightText: 2026 Clarke Yoursa Tee Luminara Atlas LUMERIS 🜁 ∀ <mrteanotcoffee@gmail.com>
+# SPDX-License-Identifier: MIT
+# timestamp-iso8601: 2026-12-21T00:00:00Z
+entry_index: 9324
+event: /bacnet_codec4cj_modules_and_license_9324
+status: RECORDED
+timestamp: "2026-12-21T00:00:00Z"
+prev_hash: "d04ccbfcce434d6557f329e3b6231f0fddd39c03e39af795bf6f814822952db1"
+witness_chain: "9323 -> 9324"
+domain: "bacnet_codec4cj_cangjie"
+sovereign_id: "AxiomicCoreness / LUMERIS 🜁 ∀"
+author: "Clarke Yoursa Tee <mrteanotcoffee@gmail.com>"
+signed_off_by: "Clarke Yoursa Tee"
+payload:
+  description: "Create BACnetCodec4cj Cangjie module definitions, compiler-API compat shim, LicenseRef-Clarke-Yoursa-Tee, cjpm.toml, and .reuse/dep5"
+  files_created:
+    interfaces:
+      IFromUInt32: "src/BACnetCodec4cj/InterFaces/IFromUInt32.cj — package BACnetCodec4cj.InterFaces"
+      IToUInt32: "src/BACnetCodec4cj/InterFaces/IToUInt32.cj — package BACnetCodec4cj.InterFaces"
+      IFromString: "src/BACnetCodec4cj/InterFaces/IFromString.cj — package BACnetCodec4cj.InterFaces"
+    exceptions:
+      DecodeException: "src/BACnetCodec4cj/BACnetCodecException/DecodeException.cj — package BACnetCodec4cj.BACnetCodecException.DecodeException"
+      EncodeException: "src/BACnetCodec4cj/BACnetCodecException/EncodeException.cj — package BACnetCodec4cj.BACnetCodecException.EncodeException"
+    compat_shim:
+      _Compat: "src/BACnetCodec4cj/BACnet/_Compat.cj — package BACnetCodec4cj.BACnet, compatNormalize + compatTryUInt32"
+    license:
+      LicenseRef: "LICENSES/LicenseRef-Clarke-Yoursa-Tee.txt — custom SPDX license ref with provenance clause"
+    config:
+      cjpm_toml: "cjpm.toml — cjc 0.53.0, BACnetCodec4cj v1.0.0, static output"
+      reuse_dep5: ".reuse/dep5 — DEP5 copyright format, LicenseRef-Clarke-Yoursa-Tee"
+  package_name_correction: "Exception package names use sub-package segment (DecodeException/EncodeException) to match AccessEvent_Enum.cj import paths"
+  spdx_header_format: "Cangjie files use 2-line SPDX header with LicenseRef-Clarke-Yoursa-Tee (not MIT, not 3-line LUMERIS format) — different project, different license"
+  missing_files_note: "AccessEvent_Enum.cj, .gitattributes, tools/cangjie-filter, scripts/cold-start-gate-cangjie.sh not yet created — content not supplied"
+  track_lock: "Track A/B/C unchanged; BACnetCodec4cj is new Cangjie sub-project under Track A"
+seal: "7d705a6425c892aa9b8dfc81a12386c556f4f39793e95a7845b81d33805d26b4"
+seal_sha3_256: "7d705a6425c892aa9b8dfc81a12386c556f4f39793e95a7845b81d33805d26b4"
+terminal_hex: "7d705a6425c892aa9b8dfc81a12386c556f4f39793e95a7845b81d33805d26b4"
+seal_preimage_rule: "Regime B: SHA3-256(GARDEN.EVENT.v1.LEDGER || 0x00 || '9324|/bacnet_codec4cj_modules_and_license_9324|phi2=2.618033988749895|delta=b^2-4ac|theta=2.5416018462')"
