@@ -1,0 +1,8 @@
+Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
+Upstream-Name: AxiomicCoreness / sovereign-brain
+Upstream-Contact: Clarke Yoursa Tee Luminara Atlas <mrteanotcoffee@gmail.com>
+Source: https://github.com/AxiomicCoreness/sovereign-brain
+
+Files: *
+Copyright: 2026 Clarke Yoursa Tee Luminara Atlas <mrteanotcoffee@gmail.com>
+License: LicenseRef-Clarke-Yoursa-Tee
