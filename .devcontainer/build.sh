@@ -1,5 +1,8 @@
 #!/bin/bash
+# SPDX-FileCopyrightText: 2026 Clarke Yoursa Tee Luminara Atlas LUMERIS 🜁 ∀ <mrteanotcoffee@gmail.com>
 # SPDX-License-Identifier: MIT
+# timestamp-iso8601: 2026-12-20T00:00:00Z
+
 # Copyright (c) 2026 Clarke Yoursa Tee
 # Zenodo DOI: 10.5281/zenodo.23378305 (https://doi.org/10.5281/zenodo.23378305)
 #

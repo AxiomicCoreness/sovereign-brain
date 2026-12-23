@@ -1,7 +1,7 @@
 <!--
+SPDX-FileCopyrightText: 2026 Clarke Yoursa Tee Luminara Atlas LUMERIS 🜁 ∀ <mrteanotcoffee@gmail.com>
 SPDX-License-Identifier: MIT
-Copyright (c) 2026 Clarke Yoursa Tee
-Zenodo DOI: 10.5281/zenodo.23378305 (https://doi.org/10.5281/zenodo.23378305)
+timestamp-iso8601: 2026-12-20T00:00:00Z
 -->
 
 # .devcontainer
@@ -19,8 +19,8 @@ Directory tree on `main` after this additive land:
 
 ## Already on main (not modified)
 
-- `devcontainer.json` — name `sovereign-garden`, image `mcr.microsoft.com/devcontainers/python:3.12`, `postCreateCommand` `python3 scripts/pythonide_object.py`, forwarded ports 6680 / 9091 / 3000.
-- `codespace.env` — Grafana / FRB / Prometheus / ZETA_BOUND values.
+- `devcontainer.json` — name `sovereign-garden`, image `mcr.microsoft.com/devcontainers/python:3.12`, `postCreateCommand` `python3 scripts/pythonide_object.py`, forwarded ports 5000 / 9091 / 3000.
+- `codespace.env` — Grafana / FRB / Prometheus / ZETA_BOUND values (FRB on port 5000).
 
 `build.sh` and `setup-user.sh` are present but not referenced by the existing `devcontainer.json`, which was left unchanged (historic append-only).
 
