@@ -1,0 +1,31 @@
+# pinned to what the scripts import
+pyyaml>=6.0.1
+numpy>=1.24.0
+matplotlib>=3.10.9
+graphviz>=0.20.1
+seaborn>=0.13.0
+Pillow>=10.0
+pandas>=2.0
+# app/main.py, scripts/uvicorn_range.py and port380_mcp.py serve with these
+fastapi>=0.109.0
+uvicorn>=0.27.0
+# key_rotation_macro.py, quantum/mtls_cert_lifecycle.py, core/diffuse_kl_cache.py and
+# .github/scripts/verify_510510_genesis.py import the PyPI package (ed25519, x509).
+# The repo's own cryptography/ folder shadows it when run from the repo root;
+# run those scripts with `python -P` so the installed package is used.
+cryptography>=50.0.2
+# stdlib imports - do not pip-install
+# hmac
+
+# Ascend stack: requirements-ascend.txt (commented; not the 1.8.1 CPU wheel)
+# torch is not required by the core quantum/ or app/ paths shown; add only if ml_sovereign_core is imported
+
+# ── Prebuild notes (comments only; no new dependencies) ─────────────────────
+# Java side (not pip): JDK 17 (pom.xml maven.compiler.release=17) and Maven.
+#   `mvn test` runs the 21 JUnit 5 tests under src/test/java;
+#   `mvn package` bundles src/main/resources/HHMIJaneliaMap.xml into the jar.
+# Python servers: fastapi + uvicorn (above). The MCP image installs the
+#   minimal set in requirements-mcp.txt (fastapi, uvicorn[standard], pydantic).
+# port380_mcp.py refuses to start without GARDEN_SECRET (FATAL, exit 1).
+#   `python port380_mcp.py --check-config [--json]` validates BIND_HOST,
+#   PORT/MCP_PORT and GARDEN_SECRET without binding a port; exits 0 or 1.

@@ -1,0 +1,39 @@
+{
+  "sympy_version": "1.6",
+  "V12_unitary_revival": {
+    "H_eq_2pi2_minus_2_3_I9": true,
+    "pi2_trace": 5,
+    "P_g_trace": 4,
+    "U_dag_U_eq_I9": true,
+    "rho_t_eq_rho_0": true,
+    "rho_recovered_eq_rho_0": true,
+    "trace_rho_t_eq_1": true
+  },
+  "V13_dfs_annihilation": {
+    "ok": true,
+    "c": "0",
+    "scalar": true,
+    "herm": true,
+    "operator": "kron(Sx + Sy, I3) * pi2",
+    "ordering": "B*pi2 (right-multiply by pi2)"
+  },
+  "V14_dfs_scalar_phase": {
+    "ok": true,
+    "c": "1",
+    "scalar": true,
+    "herm": true,
+    "operator": "I9"
+  },
+  "V15_dfs_local_non_dfs": {
+    "ok": false,
+    "c": "0",
+    "scalar": false,
+    "herm": false,
+    "operator": "kron(Sx, I3)",
+    "note": "negative control: correctly rejected"
+  },
+  "dfs_revival_report_sha3_256": "3dd75039bca421d7c74b881bb71c2047ff20b666d5c8f49bd74e15d5bca85807",
+  "digest_type": "report_digest (NOT pi2_digest_sha3_256)",
+  "track": "A-1",
+  "note": "SymPy 1.6, not 1.14.0 from 9317. Do not overwrite 9317 pi2_digest_sha3_256."
+}
