@@ -1,0 +1,7 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: leaky-i-seed
+  namespace: sovereign-garden
+data:
+  i_value: "0.0"
