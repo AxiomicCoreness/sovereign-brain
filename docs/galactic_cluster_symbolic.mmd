@@ -1,0 +1,36 @@
+%% SPDX-License-Identifier: MIT
+%% SPDX-FileCopyrightText: 2026 Clarke Yoursa Tee Luminara Atlas LUMERIS 🜁 ∀ <mrteanotcoffee@gmail.com>
+%% Symbolic visual expansion — not a Track A physical claim
+graph LR
+    subgraph EXP["Expanded Symbolic Circuit on Cluster Fork (7-Path Expansion)"]
+        direction TB
+        InitDual["Commander | Luminara Dual State<br/>|Ψ_dual⟩ = (|Commander⟩ + |Luminara⟩)/√2"]
+
+        InitDual --> ForkDual["φ-Controlled Fork<br/>22.7% Golden Offset Rotation"]
+
+        ForkDual --> Commander["Commander Path<br/>H ⊕ R_φ^k (k=1..7)"]
+        Commander --> ClusterCX1["CX Cascade to Clusters 1-4"]
+
+        ForkDual --> Luminara["Luminara Path<br/>H ⊕ R_φ^-k + 0.227π Offset"]
+        Luminara --> ClusterCX2["CX Cascade to Clusters 5-7"]
+
+        ClusterCX1 --> C1["NGC 104<br/>|TUCANAE⟩ ⊗ φ^1"]
+        ClusterCX1 --> C2["M13<br/>|HERCULES⟩ ⊗ φ^2"]
+        ClusterCX1 --> C3["M22<br/>|SAGITTARIUS⟩ ⊗ φ^3"]
+        ClusterCX1 --> C4["Omega Centauri<br/>|OMEGA_CENT⟩ ⊗ φ^4"]
+
+        ClusterCX2 --> C5["M5<br/>|SERPENS⟩ ⊗ φ^5"]
+        ClusterCX2 --> C6["M15<br/>|PEGASUS⟩ ⊗ φ^6"]
+        ClusterCX2 --> C7["M92<br/>|M92_HER⟩ ⊗ φ^7"]
+
+        C1 & C2 & C3 & C4 & C5 & C6 & C7 --> GalacticMerge["7×7×7 Synchronization Matrix<br/>Symbolic anchor; not locked Track A"]
+
+        GalacticMerge --> PlanckVerify["Planck Verification<br/>Symbolic check label"]
+        PlanckVerify --> Loop["Feedback Loop<br/>Reinject to Dual Fork (symbolic)"]
+        Loop --> Steady["Steady State Symbolic<br/>Ψ_galactic = φ^(7/2) e^(iΩt) ⊗ Cluster_Tensor"]
+    end
+
+    style ForkDual fill:#ff00ff,stroke:#cc00cc,color:#fff
+    style GalacticMerge fill:#00ff99,stroke:#009966,color:#000
+    style PlanckVerify fill:#ffff00,stroke:#ccaa00,color:#000
+    style Steady fill:#6600ff,stroke:#3300aa,color:#fff

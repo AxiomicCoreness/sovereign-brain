@@ -1,0 +1,198 @@
+{
+  "neurons": {
+    "106544": {
+      "ring2_upstream": [
+        "GNG332",
+        "Contralateral/unspecified",
+        "VNC_unclassified",
+        "HTct(UTct-T3)(L)",
+        "IntTct",
+        "LegNp(T3)(L)",
+        "ANm",
+        "VNC_unspecified/LegNp(UTct-T1)(R)",
+        "GNG",
+        "GNG332"
+      ],
+      "ring2_downstream": [
+        "GNG",
+        "GNG332",
+        "AMMC002",
+        "PLP178",
+        "DNge114",
+        "GNG549",
+        "GNG440",
+        "GNG454",
+        "PS118",
+        "AMMC030",
+        "GNG428",
+        "GNG327",
+        "PS022",
+        "WED095",
+        "CB1827",
+        "CB1104",
+        "PS165",
+        "GNG375",
+        "DNge119",
+        "DNge123",
+        "GNG003"
+      ],
+      "unique_partners": [
+        "DNae09",
+        "DNg51",
+        "DNg91",
+        "AN18B053",
+        "AN19B001",
+        "GNG428",
+        "AMMC030",
+        "CB3746"
+      ]
+    },
+    "96482": {
+      "ring2_upstream": [
+        "IPS(R)",
+        "IN66A059",
+        "DNg42",
+        "HTct(UTct-T3)(L)",
+        "IntTct",
+        "ANm",
+        "VNC_unspecified/IPS(R)",
+        "GNG",
+        "DNge114",
+        "PLP178",
+        "PS118",
+        "WED095",
+        "AMMC002",
+        "GNG440",
+        "GNG454",
+        "DNge119",
+        "DNge123",
+        "GNG003",
+        "MNmn08",
+        "MNhm10",
+        "IN68B014",
+        "IN66A112",
+        "AN07B041",
+        "MNmn15",
+        "MNmn10",
+        "MNmn08",
+        "IN68B014",
+        "IN66A112",
+        "AN07B041"
+      ],
+      "ring2_downstream": [
+        "IPS(R)",
+        "GNG",
+        "DNge114",
+        "GNG440",
+        "GNG454",
+        "PS118",
+        "WED023",
+        "PS022",
+        "CB1827",
+        "CB1914",
+        "CB3746",
+        "CB1104",
+        "GNG327",
+        "DNge122",
+        "DNge123",
+        "DNbe002",
+        "AN18B001",
+        "AN18B057",
+        "PS118",
+        "GNG440",
+        "GNG454",
+        "DNge122",
+        "DNbe002",
+        "CB1827",
+        "PS022",
+        "CB1104",
+        "DNge119",
+        "GNG003",
+        "MNmn08",
+        "MNhm10",
+        "MNhm15",
+        "IN68B014",
+        "IN66A112",
+        "AN07B041"
+      ],
+      "unique_partners": [
+        "DNae003",
+        "DNae004",
+        "IN66A132",
+        "SNp19",
+        "IN68B058",
+        "AN06B040",
+        "DNbe002",
+        "DNbe003",
+        "AN18B001",
+        "AN18B057",
+        "WED023",
+        "CB1914",
+        "MNhm19"
+      ]
+    }
+  },
+  "shared_partners": [
+    "GNG332",
+    "AMMC002",
+    "PLP178",
+    "DNge114",
+    "PS118",
+    "WED095",
+    "GNG440",
+    "GNG454",
+    "GNG549",
+    "DNge119",
+    "DNge122",
+    "DNge123",
+    "GNG003",
+    "IN68B014",
+    "IN66A112",
+    "MNmn08",
+    "MNmn09",
+    "MNhm10",
+    "MNhm15",
+    "AN07B041",
+    "GNG327",
+    "PS022",
+    "CB1104",
+    "CB1827"
+  ],
+  "corrections": [
+    "DNge122 present on both (earlier missed)",
+    "Earlier shared list of six (DNge114, PLP178, PS118, GNG440, GNG634, WED096) was two-thirds wrong; GNG634 and WED096 do not appear on either chart",
+    "Actual shared-count is 24, not 6"
+  ],
+  "reference_formulas": {
+    "Q8_0_scaling": {
+      "description": "Divides weights into blocks of 32 values and computes a single 16-bit float scale factor d, quantizing each weight as q_i.",
+      "latex": "d = \\frac{\\max(|x_i|)}{127}, \\quad q_i = \\text{round}(x_i / d)"
+    },
+    "RMSNorm": {
+      "description": "Normalizes a vector x in R^d using its root mean square without subtracting the mean.",
+      "latex": "\\bar{x}_i = \\frac{x_i}{\\sqrt{\\frac{1}{d}\\sum_{j=1}^d x_j^2 + \\epsilon}} \\cdot \\gamma_i"
+    },
+    "RoPE": {
+      "description": "Applies a position-dependent rotation matrix to query and key vectors so their dot product depends only on relative token distance m - n.",
+      "latex": "R_{\\Theta, m}^d"
+    },
+    "Grouped_Query_Attention": {
+      "description": "Shares key (K) and value (V) projection heads across groups of query (Q) heads to reduce KV-cache memory overhead during inference."
+    },
+    "SwiGLU": {
+      "description": "A gated linear unit activation function using Swish.",
+      "latex": "\\text{SwiGLU}(x, W, V) = \\text{Swish}_\\beta(xW) \\otimes (xV), \\quad \\text{Swish}_\\beta(z) = z \\cdot \\sigma(\\beta z)"
+    },
+    "Chunked_LogSumExp": {
+      "description": "Computes log-sum-exp across vocabulary slices to prevent numerical overflow and keep peak memory low.",
+      "latex": "\\log \\sum_i e^{x_i} = m + \\log \\sum_i e^{x_i - m}, \\quad m = \\max_i x_i"
+    },
+    "Weighted_Cross_Entropy_Loss": {
+      "description": "Scales the negative log-likelihood of target tokens by class or token weights w_y.",
+      "latex": "\\mathcal{L} = -\\sum w_y \\log p(y \\mid x)"
+    },
+    "Adam_Update_10x_Head_LR": {
+      "description": "Applies standard first- and second-moment adaptive gradient updates (m_t, v_t) while multiplying the step size alpha by 10 for the two output/head rows."
+    }
+  }
+}
