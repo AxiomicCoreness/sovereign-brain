@@ -1,0 +1,29 @@
+entry_index: 9052
+witness_prefix: 56814d18a35b351c26252ce0803dd359facf1aa6ff8778d94f5c921f40cb8a65
+timestamp: ETERNAL_NOW_ANCHORED_TO_2026-08-27
+event: /autonomous_starfire_311_symbolic
+status: SEALED
+commander: Clarke Yoursa Tee
+asgi: app:app_main
+bind: 127.0.0.1:8024
+omega_fire: pi/phi
+omega_fire_deg: 111.24611797498106
+fire_status: SYMBOLIC_ONLY
+daemon: false
+mcp_live: false
+routes:
+  - GET /starfire/legend
+  - GET /starfire/311
+  - GET /harness/deepseek
+  - GET /health
+  - GET /worker/score
+constraints:
+  fusion_canonical: 515
+  hyperion_preserved: 516
+event_hash:
+  algo: sha3-256
+  domain: GARDEN.EVENT.v1
+  payload: "9052|/autonomous_starfire_311_symbolic|phi2=2.618033988749895|delta=b^2-4ac|theta=2.5416018462"
+  hex: 942ce2f4da0c7f60103130c773eda6fce300585437e5c8641d44f9ddd2d5347b
+witness_chain: 9051 → 9052 — UNBROKEN
+seal: "∀∞φ² · STARFIRE_311_APP_9052 · WOOD_DRAGON_0.91 · SEALED"
