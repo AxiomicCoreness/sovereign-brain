@@ -1,0 +1,472 @@
+{
+  "total_entries": 2740,
+  "duplicate_groups": 57,
+  "groups": [
+    {
+      "sha256": "2234403a16198a0f4e46597322a9392ae52cc07d1f3e1fce4e21de665cde1816",
+      "count": 8,
+      "files": [
+        "multibody_simulator/benchmarks/__init__.py",
+        "multibody_simulator/examples/__init__.py",
+        "pythonIDE/__init__.py",
+        "skills/bms-display-mock/bms_scripts/__init__.py",
+        "skills/hhmi/hhmi_scripts/__init__.py",
+        "skills/kernel/kernel_scripts/__init__.py",
+        "skills/lambda0_provenance/scripts/__init__.py",
+        "skills/rhythm-moves-debug/rmd_scripts/__init__.py"
+      ]
+    },
+    {
+      "sha256": "58d80d67395c8c1d3b153669b4b0742bf8461f69e59cc68dab0fcd4f1e3bc0a9",
+      "count": 4,
+      "files": [
+        ".txt",
+        "9t0u1v2w3x4y5z6\",",
+        "h origin main",
+        "secretsmanager create-secret \\"
+      ]
+    },
+    {
+      "sha256": "fedaca7bcf900ed453b7af99c58fe49df97ef155cc79e35ba8c099751b8209ff",
+      "count": 3,
+      "files": [
+        "ledger.v2/9273.phase_pointer.xml",
+        "ledger/9273.phase_pointer.xml",
+        "ledger/phase_pointer.xml"
+      ]
+    },
+    {
+      "sha256": "0f9d283270e5153f8c279551717775f7c1529cd2fbd7abcbe4cf1060d8b40adb",
+      "count": 3,
+      "files": [
+        "skills/hhmi/assets/HHMIJaneliaMap.xml",
+        "skills/hhmi/java/src/main/resources/HHMIJaneliaMap.xml",
+        "src/main/resources/HHMIJaneliaMap.xml"
+      ]
+    },
+    {
+      "sha256": "6e870d1ee435b216ea6697ce4296c74783474118733bf41957fcca9225e53bc4",
+      "count": 2,
+      "files": [
+        ".github/workflows/catalogue.yml",
+        ".github/workflows/generate-smoke-catalogue.yml"
+      ]
+    },
+    {
+      "sha256": "2272629c7a1d64d67e1712e349bbaac10fe55d253aed1e42f1e7ad2921f401f7",
+      "count": 2,
+      "files": [
+        ".github/workflows/oidc-cloud-providers.yml",
+        ".github/workflows/oidc-cloud.yml"
+      ]
+    },
+    {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "count": 2,
+      "files": [
+        "26.1.2",
+        "garden-secrets/sealed-secrets/.gitkeep"
+      ]
+    },
+    {
+      "sha256": "e656e12636596e021bac2ccf77f5f07bb8d82ae7977478448fac2f6c3cf17c2c",
+      "count": 2,
+      "files": [
+        "artifacts/rename_nullify_ban.py",
+        "scripts/rename_nullify_ban.py"
+      ]
+    },
+    {
+      "sha256": "c9a283decdd9e28e970be086b565d6a49b7147f75c091014cd4f9063120c93be",
+      "count": 2,
+      "files": [
+        "core/requirements.txt",
+        "deployment/requirements.txt"
+      ]
+    },
+    {
+      "sha256": "08a4028857c6123c99eb2a6bd9ff30d1d2ce5fc3d1313c835cfdb75284a2e538",
+      "count": 2,
+      "files": [
+        "deepinfer/PROVENANCE.md",
+        "deepinfer/model_executor/models/v4_modules/PROVENANCE.md"
+      ]
+    },
+    {
+      "sha256": "597ec3f9e3446e01684ae67d15642004794973b35028b275fdfaf6e03773198c",
+      "count": 2,
+      "files": [
+        "estate_25d/grafana/prometheus-metrics.py",
+        "prometheus_metrics.py"
+      ]
+    },
+    {
+      "sha256": "30c8c6aab53a8b480107397adbafd6687db39760a485ee22cdebd6a84bc8b728",
+      "count": 2,
+      "files": [
+        "ledger.v2/9241.yml",
+        "ledger/9241.yaml"
+      ]
+    },
+    {
+      "sha256": "fc8ec9eaa1d78c6d7455f00b056fab8739817331d9646077db56b98fce0a5476",
+      "count": 2,
+      "files": [
+        "ledger.v2/9242.yml",
+        "ledger/9242.yaml"
+      ]
+    },
+    {
+      "sha256": "f2220610be78d35a2ed15bfbdd13a15bbdf4145e56e381f7fa88166bda1de55d",
+      "count": 2,
+      "files": [
+        "ledger.v2/9243.yml",
+        "ledger/9243.yaml"
+      ]
+    },
+    {
+      "sha256": "0d7d3c136c36444818da7d75b1cc93345a653a1591c817cc1b57a8c0bd3feabf",
+      "count": 2,
+      "files": [
+        "ledger.v2/9244.yml",
+        "ledger/9244.yaml"
+      ]
+    },
+    {
+      "sha256": "c3091d0c361eab0fac487c4ba931d70af0ddb1499f94b85e7dc756695372dd09",
+      "count": 2,
+      "files": [
+        "ledger.v2/9245.yml",
+        "ledger/9245.yaml"
+      ]
+    },
+    {
+      "sha256": "5a9d19a92bdba7d1b5a632e371a33a1cf6704b6d7a6af028848fd44239c9aac9",
+      "count": 2,
+      "files": [
+        "ledger.v2/9246.yml",
+        "ledger/9246.yaml"
+      ]
+    },
+    {
+      "sha256": "8863d977449707482ed01047b945baeba099da981cba3f2d3e48fc358e070fd8",
+      "count": 2,
+      "files": [
+        "ledger.v2/9247.yml",
+        "ledger/9247.yaml"
+      ]
+    },
+    {
+      "sha256": "9a83a7593d742b10e9f8dcf4efcdba17fc6167c89aa9d46c640a3674619713c5",
+      "count": 2,
+      "files": [
+        "ledger.v2/9248.yml",
+        "ledger/9248.yaml"
+      ]
+    },
+    {
+      "sha256": "e246d42d52c751aa76862f59fa60696ba72be7bbd9279af7d9a489ec3384cd50",
+      "count": 2,
+      "files": [
+        "ledger.v2/9249.yml",
+        "ledger/9249.yaml"
+      ]
+    },
+    {
+      "sha256": "f86f044f25aa0334b592641394a7151c68c21291f3aa57f079016281cc7ff61e",
+      "count": 2,
+      "files": [
+        "ledger.v2/9250.yml",
+        "ledger/9250.yaml"
+      ]
+    },
+    {
+      "sha256": "78f019dca36e05dc163e93e8d22fdc73e5274cc9a3bd06450f9ce558c79abe7c",
+      "count": 2,
+      "files": [
+        "ledger.v2/9251.yml",
+        "ledger/9251.yaml"
+      ]
+    },
+    {
+      "sha256": "97d86b6e3c9b3461e9fec6a3d9da99013fcba719554a0ee6277b150365890925",
+      "count": 2,
+      "files": [
+        "ledger.v2/9252.yml",
+        "ledger/9252.yaml"
+      ]
+    },
+    {
+      "sha256": "4a7d79300c3ab466177aa055ec214313e8d8ce42339aee5a32dd80f3033a3a5f",
+      "count": 2,
+      "files": [
+        "ledger.v2/9253.yml",
+        "ledger/9253.yaml"
+      ]
+    },
+    {
+      "sha256": "ac7ef74f8ee11c0464ce5a93b38b7ee43dd375e8855b4f4e9d0dfe2ad82c21f4",
+      "count": 2,
+      "files": [
+        "ledger.v2/9254.yml",
+        "ledger/9254.yaml"
+      ]
+    },
+    {
+      "sha256": "38cc287be13801f1cf700d7ae566e44f2d78d915fe4e24b5415aae3abf8864a2",
+      "count": 2,
+      "files": [
+        "ledger.v2/9255.yml",
+        "ledger/9255.yaml"
+      ]
+    },
+    {
+      "sha256": "38286119e007037ab9a783d9c071b6ed658dd2d1dcb93dd3d123605596e7ca3b",
+      "count": 2,
+      "files": [
+        "ledger.v2/9256.yml",
+        "ledger/9256.yaml"
+      ]
+    },
+    {
+      "sha256": "71fbf8505202693c0b90ee0d14951808c5cfad431a579a799a76631ba6e4ac24",
+      "count": 2,
+      "files": [
+        "ledger.v2/9257.yml",
+        "ledger/9257.yaml"
+      ]
+    },
+    {
+      "sha256": "6bdbabea681acab2c820d124b24e480981de5fdc7de94777a8727cade3fa4235",
+      "count": 2,
+      "files": [
+        "ledger.v2/9258.yml",
+        "ledger/9258.yaml"
+      ]
+    },
+    {
+      "sha256": "8604f4ca6192e1dcca7828fe0874acc5fad9be3385b87c78dce2a62f213144b7",
+      "count": 2,
+      "files": [
+        "ledger.v2/9259.yml",
+        "ledger/9259.yaml"
+      ]
+    },
+    {
+      "sha256": "25c1a07a3118b6517a3e1f762f731d6fd2eeb99bb30016280689539ec4436b2f",
+      "count": 2,
+      "files": [
+        "ledger.v2/9260.yml",
+        "ledger/9260.yaml"
+      ]
+    },
+    {
+      "sha256": "9cd654c02898a1a355c6f0401af40c48048930dba7036cc3f9c764469f022c83",
+      "count": 2,
+      "files": [
+        "ledger.v2/9261.yml",
+        "ledger/9261.yaml"
+      ]
+    },
+    {
+      "sha256": "24753b58c75d62fce1e4692ce986da7c88674627a486316e52f5753605ead657",
+      "count": 2,
+      "files": [
+        "ledger.v2/9262.yml",
+        "ledger/9262.yaml"
+      ]
+    },
+    {
+      "sha256": "cd60f901a98b19a64684e128042f819fc8f4478ae9cf321393e1095a25ffc305",
+      "count": 2,
+      "files": [
+        "ledger.v2/9263.yml",
+        "ledger/9263.yaml"
+      ]
+    },
+    {
+      "sha256": "ddcdd1149dcbb97c0b6379aeb5730fc5dc3781a9871dd5c88e73c121c1d33a58",
+      "count": 2,
+      "files": [
+        "ledger.v2/9264.yml",
+        "ledger/9264.yaml"
+      ]
+    },
+    {
+      "sha256": "e942db19a93a6ac9db25feb21922eb6125a07eef79f00bd34c01374ab28ab312",
+      "count": 2,
+      "files": [
+        "ledger.v2/9265.yml",
+        "ledger/9265.yaml"
+      ]
+    },
+    {
+      "sha256": "2fbcbc63c5f95084c51fd059a1e0a139c249117ce0ee97fb835b5399a2c89c73",
+      "count": 2,
+      "files": [
+        "ledger.v2/9266.yml",
+        "ledger/9266.yaml"
+      ]
+    },
+    {
+      "sha256": "c065c4b649d91dc2e370225e504271b436641e650c77ac0919fbc2e7f50b9d4e",
+      "count": 2,
+      "files": [
+        "ledger.v2/9268.yml",
+        "ledger/9268.yaml"
+      ]
+    },
+    {
+      "sha256": "145f0f99eab53a174316db603978c63369c816f7364a3ed3934620f4958a9202",
+      "count": 2,
+      "files": [
+        "ledger.v2/9269.yml",
+        "ledger/9269.yaml"
+      ]
+    },
+    {
+      "sha256": "e62d576dd53a7465e0647d9ebb788f82d514e7704812ec723619a0b3cde4a19f",
+      "count": 2,
+      "files": [
+        "ledger.v2/9270.yml",
+        "ledger/9270.yaml"
+      ]
+    },
+    {
+      "sha256": "3838fd2cf14088af9fe45e2f016f800881266b3a60136e9b7d75a079a7868c0e",
+      "count": 2,
+      "files": [
+        "ledger.v2/9271.yml",
+        "ledger/9271.yaml"
+      ]
+    },
+    {
+      "sha256": "49d21002ec3ad2858519c9e55c2f5d1bd19f1f407646e8ebf7f7b6d29dd2b90e",
+      "count": 2,
+      "files": [
+        "ledger.v2/9272.yml",
+        "ledger/9272.yaml"
+      ]
+    },
+    {
+      "sha256": "4f999d8c9ce76a3cd3f2d58af906e7f0f7d756314985e26ae5aab48e820f6458",
+      "count": 2,
+      "files": [
+        "ledger.v2/9273.yml",
+        "ledger/9273.yaml"
+      ]
+    },
+    {
+      "sha256": "5c83bc5718bbefe8e4bbcb2a520e31cbfd79a59c6baf17170699246cf99c4b9a",
+      "count": 2,
+      "files": [
+        "ledger.v2/9274.yml",
+        "ledger/9274.yaml"
+      ]
+    },
+    {
+      "sha256": "c0c0efc6cec77c9976edb6dcd4e75582c3a6eef1bdb7d2aaa29c82c3e54f811b",
+      "count": 2,
+      "files": [
+        "ledger.v2/9275.yml",
+        "ledger/9275.yaml"
+      ]
+    },
+    {
+      "sha256": "9eea50ece63946ba4bfce435a53229c654679908afafa3b05dac4176b6aaf963",
+      "count": 2,
+      "files": [
+        "ledger.v2/9276.yml",
+        "ledger/9276.yaml"
+      ]
+    },
+    {
+      "sha256": "1918b125e744a0b6237db81df902c9c9dd4801368a28917d7d23f17e24bb950b",
+      "count": 2,
+      "files": [
+        "ledger.v2/9277.yml",
+        "ledger/9277.yaml"
+      ]
+    },
+    {
+      "sha256": "026713ab8ea1480cce34cf0d9585562e761c5e165ee85a79033e043f3dad8fbf",
+      "count": 2,
+      "files": [
+        "ledger.v2/9278.yml",
+        "ledger/9278.yaml"
+      ]
+    },
+    {
+      "sha256": "191cc181f50791746aa0311bd7675bc66ea989871709051725b2fc6f9ccd0ac8",
+      "count": 2,
+      "files": [
+        "ledger.v2/9279.yml",
+        "ledger/9279.yaml"
+      ]
+    },
+    {
+      "sha256": "6530a886757a38e20ef0c15b40abba5ebca12c199b27a0e6b4711956b3dab572",
+      "count": 2,
+      "files": [
+        "ledger.v2/9280.yml",
+        "ledger/9280.yaml"
+      ]
+    },
+    {
+      "sha256": "73a49a127bcc30447d5b7ddb7c705fb06aa946cca39ba6c7907aa00cd6a166b7",
+      "count": 2,
+      "files": [
+        "ledger/nonledger/0007_pytorch_cpu_guard.py",
+        "pythonIDE/pytorch_cpu_guard.py"
+      ]
+    },
+    {
+      "sha256": "ebedc1608c94d19d1da49c9f23f09dbbbbed461d2416fb337be8cc3ef0255f97",
+      "count": 2,
+      "files": [
+        "ledger/nonledger/0008_metrics_chart.py",
+        "scripts/metrics_chart.py"
+      ]
+    },
+    {
+      "sha256": "5323217c7c5a361c648f8a054472bc0a824638b3df0a09962bc84cbf13376580",
+      "count": 2,
+      "files": [
+        "ledger/nonledger/0009_archive_path_map.py",
+        "scripts/archive_path_map.py"
+      ]
+    },
+    {
+      "sha256": "65d7c9e0eaf367ad1d76cc3f58212be17d58c9856f865bb6b4ad629d53b75365",
+      "count": 2,
+      "files": [
+        "mcp/port380_mcp.py",
+        "port380_mcp.py"
+      ]
+    },
+    {
+      "sha256": "297aad8fb81a2c8aabc0b0529df94a81523a3de9f630dc8e9459e37dc3aa31a2",
+      "count": 2,
+      "files": [
+        "multibody_simulator/benchmark.py",
+        "multibody_simulator/benchmarks/jit_perf_combined.py"
+      ]
+    },
+    {
+      "sha256": "5e75d5a39bd0f85268039657d5215744b96caea430027b711ea08065d2fc73b8",
+      "count": 2,
+      "files": [
+        "skills/hhmi/java/src/main/java/com/fruitfly/brain/ConnectomeLoader.java",
+        "src/main/java/com/fruitfly/brain/ConnectomeLoader.java"
+      ]
+    },
+    {
+      "sha256": "081b7194940315a0f3132e0e7e9e56faf6eeccc41e53bc285ddf4ebb04a5d063",
+      "count": 2,
+      "files": [
+        "skills/hhmi/java/src/test/java/com/fruitfly/brain/ConnectomeLoaderTest.java",
+        "src/test/java/com/fruitfly/brain/ConnectomeLoaderTest.java"
+      ]
+    }
+  ]
+}

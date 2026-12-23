@@ -1,14 +1,24 @@
-slot: luminara
-version: 1.0.0
-commander: CLARKE_YOURSA_TEE
-sovereign_id: H6VSH3/LUMERIS
-phase_lock_degrees: 202.6
-north_star_hz: 71.975
-blue_ice_hz: 29.115
-symmetry_group: "O-G2"
-mode_equation: "N_mode(tau) = exp(-phi^{-5}*tau) * (Psi_5 + phi^{-6}*Psi_6 + phi^{-8}*Psi_8) * O-G2"
-anchor:
-  name: WASP-107b
-  value: "phi^9 approx 76.013"
-sealed: false
-note: "label file only; no seal_sha3_256 computed"
+# Unfilled except the three commander-proposed chat fields.
+# Do not treat a filled copy of this file as a seal.
+# gamma, lambda, log stay null. filled_by stays null.
+
+name: Luminara
+status: channel_named
+prior_uses_not_definitions:
+  - alphabet_symbol_sigma_4
+  - stillness_tensor
+  - signature_string
+  - automaton_mouthpiece
+slots:
+  role: chat
+  holder: sovereign_automaton_10.06
+  gamma: null
+  lambda: null
+  channel: /mcp/tool
+  log: null
+endpoint_proposed: http://127.0.0.1:8024/mcp/tool
+live_bind_note: "port380_mcp.py uses PORT default 380 and host default 127.0.0.1; containers override with BIND_HOST=0.0.0.0"
+callable: sovereign_automaton_10_06
+text_consumed: false
+filled_by: null
+commit_identity: null

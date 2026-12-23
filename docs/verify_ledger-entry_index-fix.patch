@@ -1,0 +1,36 @@
+--- a/verify_ledger.py
++++ b/verify_ledger.py
+@@ -XXX,XX +XXX,XX @@ def sealed_concrete_violations(data):
+-    idx = data.get("entry_index")
+-    if not isinstance(idx, int) or idx < SEALED_CONCRETE_FROM:
+-        return []
++    raw = data.get("entry_index", -1)
++    # float is rejected explicitly: int(1.5) truncates to 1 in Python 3 and
++    # would silently re-classify 1.5 as index 1. Do not allow that.
++    if isinstance(raw, float):
++        return [f"entry_index not int-parseable (float): {raw!r}"]
++    try:
++        idx = int(raw)
++    except (TypeError, ValueError):
++        return [f"entry_index not int-parseable: {raw!r}"]
++    if idx < SEALED_CONCRETE_FROM:
++        return []
+ 
+ # Behaviour matrix (verify with scripts/guard_check_entry_index.py):
+ #   entry_index    before fix            after fix
+-#   9286 (int)     gate                   gate
+-#   "9286" (str)   silent skip            gate (normalized)
+-#   "0001" (str)   silent skip            1 < cutoff => exempt (history untouched)
+-#   None           silent skip            violation (unparseable)
+-#   "abc"          silent skip            violation (unparseable)
+-#   1.5            silent skip            violation (unparseable)
++#   9286 (int)      gate                     gate
++#   "9286" (str)    silent skip              gate (normalized)
++#   "0001" (str)    silent skip              1 < cutoff => exempt (history untouched)
++#   None            silent skip              violation (unparseable)
++#   "abc"           silent skip              violation (unparseable)
++#   1.5 (float)     silent skip              violation (float rejected — int(1.5)
++#                                            would truncate to 1 in Python 3)
++#
++# Semantics unchanged: idx < SEALED_CONCRETE_FROM is exempt (including the
++# documented 9284 / PENDING_9283 exception); idx >= cutoff is gated.
