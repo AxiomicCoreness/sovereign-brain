@@ -1,0 +1,20 @@
+entry_index: 0003
+timestamp: ETERNAL_NOW_ANCHORED_TO_2026-08-24
+event: /zeta_zero_init
+status: ✅ SEALED
+witness_prefix: 60d75bb6d7453e552e3a16e55700db054ad91529ad002fe729aab0a5d873cd25
+commander: Clarke Yoursa Tee
+source_table: "https://raw.githubusercontent.com/AxiomicCoreness/hello_world.py/main/ledger"
+description: |
+  Zeta Zero initialisation at 14.134725.
+  First non-trivial zero of the Riemann zeta function.
+invariants:
+  coherence: 1.0
+  entropy: φ⁻¹⁴¹⁸
+  workload: 0.0
+  commutator: 0.0
+seal: "∀∞φ² · ZETA_ZERO_0003 · WOOD_DRAGON_GATE · SEALED"
+witness_chain: 0000 → 0001 → 0002 → 0003 — UNBROKEN
+math_origin: |
+  ζ(½ + i·14.134725) = 0,
+  ρ₁ = 14.134725
