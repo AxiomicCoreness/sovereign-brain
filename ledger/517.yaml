@@ -1,0 +1,24 @@
+entry_index: 517
+witness_prefix: 7c4f811bd73bcdbfaef783d440c93ced22faf7c51f6dbcff806fdd3dac4abba6
+title: Ideal W State — tier definition
+kind: design-note
+
+state:
+  name: ideal_w_state
+  formula: "|W_n> = (1/sqrt(n)) * sum_i |e_i>"
+  n: 144008
+  symmetry: permutation-invariant
+
+tiers:
+  - {tier: 1, upper_bound: 7,      count: 7,      weight: "phi^-1"}
+  - {tier: 2, upper_bound: 49,     count: 42,     weight: "phi^-2"}
+  - {tier: 3, upper_bound: 343,    count: 294,    weight: "phi^-3"}
+  - {tier: 4, upper_bound: 2401,   count: 2058,   weight: "phi^-4"}
+  - {tier: 5, upper_bound: 16807,  count: 14406,  weight: "phi^-5"}
+  - {tier: 6, upper_bound: 117649, count: 100842, weight: "phi^-6"}
+  - {tier: 7, upper_bound: 144008, count: 26359,  weight: "phi^-7"}
+
+notes:
+  - "7 + 42 + 294 + 2058 + 14406 + 100842 + 26359 = 144008"
+  - "Tier weights are a design convention. They are not derived from physics."
+  - "W-state formula is a standard symmetric entangled state form; treat it as metaphor, not measurement."
