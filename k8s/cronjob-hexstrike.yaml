@@ -1,0 +1,45 @@
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: hexstrike-ghost-seal-scan
+  namespace: sovereign-garden
+  labels:
+    app: hexstrike
+    defect-class: ghost_seal
+spec:
+  schedule: "0 */6 * * *"
+  concurrencyPolicy: Forbid
+  successfulJobsHistoryLimit: 4
+  failedJobsHistoryLimit: 3
+  jobTemplate:
+    spec:
+      backoffLimit: 1
+      template:
+        metadata:
+          labels:
+            app: hexstrike
+        spec:
+          restartPolicy: OnFailure
+          containers:
+            - name: hexstrike
+              image: ledger-sync:0.1
+              command: ["python", "/scripts/hexstrike.py", "/spool/repo/ledger", "--json"]
+              env:
+                - name: LEDGER_ROOT
+                  value: /spool/repo
+              volumeMounts:
+                - name: spool
+                  mountPath: /spool
+              resources:
+                requests: { cpu: "50m",  memory: "64Mi" }
+                limits:   { cpu: "200m", memory: "128Mi" }
+          volumes:
+            - name: spool
+              persistentVolumeClaim:
+                claimName: ledger-spool
+
+# Exit codes: 0 clean, 1 ghost found, 2 usage/IO.
+# A finding exits 1, which marks the Job failed -- that is intended:
+# a ghost seal in the ledger should surface as a red Job, not a green one.
+# DRAFT entries (seal: null, status: DRAFT) are skipped by default, so
+# an honest draft does not produce a false finding.

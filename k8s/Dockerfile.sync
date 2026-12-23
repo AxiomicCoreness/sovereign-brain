@@ -1,0 +1,32 @@
+# syntax=docker/dockerfile:1
+# Build context is the repo root, not k8s/:
+#   docker build -t ledger-sync:0.1 -f k8s/Dockerfile.sync .
+FROM python:3.12-slim
+
+ARG VERSION=0.1.0
+ARG REVISION=unknown
+ARG BUILD_DATE=unknown
+
+LABEL org.opencontainers.image.title="ledger-sync" \
+      org.opencontainers.image.version="${VERSION}" \
+      org.opencontainers.image.revision="${REVISION}" \
+      org.opencontainers.image.created="${BUILD_DATE}" \
+      org.opencontainers.image.source="https://github.com/AxiomicCoreness/hello_world.py"
+
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends git openssh-client \
+    && rm -rf /var/lib/apt/lists/*
+
+COPY k8s/sync.py /usr/local/bin/sync.py
+RUN chmod 0755 /usr/local/bin/sync.py
+
+# hexstrike ghost-seal scanner, consumed by k8s/cronjob-hexstrike.yaml at
+# /scripts/hexstrike.py (command: python /scripts/hexstrike.py ...).
+RUN mkdir -p /scripts
+COPY scripts/hexstrike.py /scripts/hexstrike.py
+RUN chmod 0755 /scripts/hexstrike.py
+
+ENV PYTHONUNBUFFERED=1
+ENV PYTHONDONTWRITEBYTECODE=1
+
+ENTRYPOINT ["/usr/local/bin/sync.py"]
