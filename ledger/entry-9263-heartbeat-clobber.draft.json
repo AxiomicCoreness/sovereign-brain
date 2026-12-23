@@ -1,0 +1,30 @@
+{
+  "entry_index": 9263,
+  "prev": "<seal of entry 9262 — body not held; paste to close chain>",
+  "payload": {
+    "event": "/heartbeat_clobber_ratio_analysis",
+    "proof_class": "analysis",
+    "branch_base": "main",
+    "heartbeat_id_schema": {
+      "heartbeat_id": "monotone int, +1 per (branch, heartbeat_class)",
+      "heartbeat_class": "seal-verify | rotate-keys | mesh-pulse",
+      "started_at": "ISO-8601 UTC",
+      "completed_at": "ISO-8601 UTC | null"
+    },
+    "t_run_rule": {
+      "raise": "if T_run > 0.2*T_h then T_h >= 5*T_run",
+      "fallback": "concurrency.cancel-in-progress: false for that class"
+    },
+    "concurrency_group": "<workflow>-<branch>-<heartbeat_class>",
+    "observables": {
+      "HCR_A": "observed gap rate (missing heartbeat_id in monotone sweep)",
+      "HCR_B": "observed null completed_at rate (self-clobber signature)"
+    },
+    "epsilon_sampling": {
+      "per": "100 runs or 30 days",
+      "aggregate": "median",
+      "calibrated_estimate": "HCR_A = 1 - exp(-lambda_c * epsilon)"
+    }
+  },
+  "seal": "82d8b405217f4b5997b7d3cc9786f2d651a1234af6b812dfea88cc91a0991a9d"
+}
