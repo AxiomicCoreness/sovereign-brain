@@ -1,0 +1,83 @@
+{
+  "version": 1,
+  "policy": "full digests — no truncation; UI labels only — no live IRC sockets",
+  "team_endpoints_ui_only": [
+    "irc.abjects.net:6666",
+    "irc.abjects.net:6667",
+    "irc.abjects.net:6668",
+    "irc.abjects.net:6669"
+  ],
+  "locks": [
+    {
+      "id": "9300_seal",
+      "label": "ledger.v2/9300 seal",
+      "digest": "ba33cc9b7c4ddac055355aa5ef3b6f7ac9ac25a73e411224ef77055d39ec2667"
+    },
+    {
+      "id": "9299_prev",
+      "label": "ledger.v2/9300 prev (9299)",
+      "digest": "7a0991005f99dc2e7ddb7985ac126cf95306cc3e145df79c6c7803abd3ddf121"
+    },
+    {
+      "id": "layer314_anchor",
+      "label": "Layer 314 Anchor",
+      "digest": "8a250cf445e8ad0cc8d06d0096b969029a175a14eb58838e734f1975358b860d"
+    },
+    {
+      "id": "layer314_leaf",
+      "label": "Layer 314 Leaf",
+      "digest": "807de931c86add23baabafd1252dcc89cbcc23812be1f69e8fc215e51849ee68"
+    }
+  ],
+  "roots": [
+    "ledger.v2",
+    "deepinfer",
+    "games/teavm-rhythm",
+    "skills",
+    "quantum",
+    "argocd"
+  ],
+  "bridge": {
+    "service": "sovereign-irc-bridge",
+    "ws_path": "/ws",
+    "health_path": "/health",
+    "host": "irc.abjects.net",
+    "note": "UI labels 6666-6669; live dial uses mTLS (typically 6697) via bridge stub; /stokes /flux /mtls in chat"
+  },
+  "stokes_macros": {
+    "source": "docs/katex_stokes_mandala_9300_micro.tex",
+    "yaml": "docs/katex_stokes_mandala_9300_micro.yaml",
+    "fancybox": "docs/stokes_mandala_9300_fancybox.txt",
+    "seal": "ba33cc9b7c4ddac055355aa5ef3b6f7ac9ac25a73e411224ef77055d39ec2667",
+    "commands": {
+      "/stokes": "\\stokesflux",
+      "/flux": "\\phiflux",
+      "/mtls": "irc.abjects.net mTLS (UI label; bridge require_mtls)"
+    },
+    "macros": {
+      "stokesflux": "\\oint_{\\partial\\Sigma}(\\nabla\\times\\mathcal{A}_{\\mathrm{st}})\\cdot\\mathrm{d}\\mathbf{A}=\\varphi^{-1078}",
+      "Astress": "\\mathcal{A}_{\\mathrm{st}}",
+      "phiflux": "\\varphi^{-1078}",
+      "stokesclassical": "\\oint_{\\partial\\Sigma}\\mathbf{F}\\cdot\\mathrm{d}\\mathbf{l}=\\iint_{\\Sigma}(\\nabla\\times\\mathbf{F})\\cdot\\mathrm{d}\\mathbf{S}",
+      "stokesfluxdl": "\\oint_{\\partial\\Sigma}\\mathcal{A}_{\\mathrm{st}}\\cdot\\mathrm{d}\\mathbf{l}=\\iint_{\\Sigma}(\\nabla\\times\\mathcal{A}_{\\mathrm{st}})\\cdot\\mathrm{d}\\mathbf{S}\\equiv\\varphi^{-1078}"
+    },
+    "unicode": {
+      "stokesflux": "∮_{∂Σ}(∇×A_st)·dA = φ⁻¹⁰⁷⁸",
+      "phiflux": "φ⁻¹⁰⁷⁸",
+      "classical": "∮_∂Σ F·dl = ∬_Σ (∇×F)·dS"
+    }
+  },
+  "mtls": {
+    "host": "irc.abjects.net",
+    "ports_ui": [
+      6666,
+      6667,
+      6668,
+      6669
+    ],
+    "port_tls": 6697,
+    "bridge": "sovereign-irc-bridge",
+    "ws_path": "/ws",
+    "note": "UI labels only in debug-oracle; live dial requires mTLS certs via bridge"
+  }
+}
