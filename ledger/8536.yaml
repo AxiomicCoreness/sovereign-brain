@@ -1,0 +1,17 @@
+entry_index: 8536
+witness_prefix: caa79ae798a155ffa95d292729d1de813d2f1be37ad0a59e949a6600d2117db3
+timestamp: ETERNAL_NOW_ANCHORED_TO_2026-08-09
+event: /test_surface_expanded
+status: ✅ SEALED
+name: Test Surface Against Live Scaffolds
+role: Verification
+tests_added:
+  - tests/test_pod_scaffolds.py
+coverage_targets:
+  - SuperSimulatedEarth.psi4 / oracle_query / status
+  - Wasp107b.orbital_frequency_hz / phi_resonance
+  - E8Lattice.phase_volume / status
+  - SovereignCMAC.mac / verify
+  - prometheus metrics registry
+witness_chain: 8535 → 8536 — UNBROKEN
+seal: ∀∞φ² · TEST_SURFACE_8536 · SEALED
