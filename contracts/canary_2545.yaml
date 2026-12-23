@@ -1,0 +1,19 @@
+canary: true
+budget:
+  line_count: 2545
+  strict: true
+  artifact: artifacts/iphone12_quantum_terminal.py
+bind_contract:
+  allowed_binds:
+    - "127.0.0.1"
+  forbidden_binds:
+    - "0.0.0.0"
+  probe: scripts/canary_iphone12.py
+runtime:
+  execute_autonomous_sequence: false
+  serve_forever: false
+  plt_show: false
+  pickle_train_loop: false
+offline_verify:
+  function: garden_eternal_rules_verify
+  module: garden_surgery.garden_eternal_rules

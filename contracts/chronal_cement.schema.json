@@ -1,0 +1,12 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "required": ["timestamp", "phi_phase", "coherence", "seal"],
+  "properties": {
+    "timestamp": {"type": "string"},
+    "phi_phase": {"type": "number"},
+    "coherence": {"type": "number", "minimum": 0, "maximum": 1},
+    "seal": {"type": "string", "pattern": "^[a-f0-9]{64}$"}
+  },
+  "additionalProperties": false
+}
