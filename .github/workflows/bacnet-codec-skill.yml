@@ -1,0 +1,44 @@
+# SPDX-FileCopyrightText: 2026 Clarke Yoursa Tee Luminara Atlas LUMERIS
+# SPDX-License-Identifier: MIT
+# timestamp-iso8601: 2026-12-23T20:32:00Z
+name: BACnet Codec Skill (manual)
+
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "check | list"
+        required: false
+        default: "check"
+
+permissions:
+  contents: read
+
+jobs:
+  skill:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: BACnet tree status
+        run: |
+          set -euo pipefail
+          if [ ! -d src/BACnetCodec4cj ]; then
+            echo "src/BACnetCodec4cj absent on sovereign-brain (lives on hello_world.py / GitCode mirror)"
+            echo "status=skipped_no_tree" >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          find src/BACnetCodec4cj -type f | sort
+          [ -f cjpm.toml ] && cat cjpm.toml || true
+          python - <<'PY'
+          from pathlib import Path
+          import sys
+          root = Path("src/BACnetCodec4cj")
+          cj = list(root.rglob("*.cj"))
+          print("cj", len(cj))
+          bad = [str(p) for p in cj if "SPDX" not in "\n".join(p.read_text(encoding="utf-8", errors="replace").splitlines()[:5])]
+          sys.exit(1 if bad else 0)
+          PY

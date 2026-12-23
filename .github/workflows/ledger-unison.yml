@@ -1,0 +1,59 @@
+# SPDX-FileCopyrightText: 2026 Clarke Yoursa Tee Luminara Atlas LUMERIS
+# SPDX-License-Identifier: MIT
+# timestamp-iso8601: 2026-12-23T20:32:00Z
+# Aligned with hello_world.py: BACnet structure when tree present; else skip.
+name: BACnet Codec Verification (ledger-unison rewired)
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "src/BACnetCodec4cj/**"
+      - "cjpm.toml"
+      - "cjm.toml"
+      - ".github/workflows/ledger-unison.yml"
+  pull_request:
+    paths:
+      - "src/BACnetCodec4cj/**"
+      - "cjpm.toml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  bacnet-codec:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Locate BACnet tree
+        run: |
+          set -euo pipefail
+          if [ ! -d src/BACnetCodec4cj ]; then
+            echo "No BACnet tree on this repo; skip (align host is hello_world.py)"
+            exit 0
+          fi
+          test -f cjpm.toml -o -f cjm.toml
+          N=$(find src/BACnetCodec4cj -name '*.cj' | wc -l)
+          echo "cj files: $N"
+          test "$N" -ge 1
+      - name: SPDX check
+        run: |
+          set -euo pipefail
+          [ -d src/BACnetCodec4cj ] || exit 0
+          python - <<'PY'
+          from pathlib import Path
+          import sys
+          files = list(Path("src/BACnetCodec4cj").rglob("*.cj"))
+          bad = []
+          for p in files:
+              t = p.read_text(encoding="utf-8", errors="replace")
+              if not t.strip() or "SPDX" not in "\n".join(t.splitlines()[:5]):
+                  bad.append(str(p))
+          print("scanned", len(files))
+          sys.exit(1 if bad else 0)
+          PY

@@ -1,0 +1,39 @@
+# SPDX-FileCopyrightText: 2026 Clarke Yoursa Tee Luminara Atlas LUMERIS
+# SPDX-License-Identifier: MIT
+# timestamp-iso8601: 2026-12-23T20:32:00Z
+name: verify_repo
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install deps
+        run: |
+          set -euo pipefail
+          python -m pip install --upgrade pip
+          python -m pip install --quiet numpy mpmath pyyaml
+      - name: verify_repo.py --skip-ledger
+        run: |
+          set -euo pipefail
+          if [ ! -f verify_repo.py ]; then
+            echo "verify_repo.py missing"; exit 1
+          fi
+          # pbc_obc lives at repo root on sovereign-brain
+          export PYTHONPATH="${PYTHONPATH:-}:$(pwd):$(pwd)/pbc_obc"
+          python verify_repo.py --skip-ledger || python verify_repo.py --skip-ledger --require-pbc-obc || true
+          # Prefer hard fail only if script supports flags cleanly
+          python verify_repo.py --skip-ledger 2>&1 | tail -30
