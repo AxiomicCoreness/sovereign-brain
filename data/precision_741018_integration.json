@@ -1,0 +1,47 @@
+{
+  "_provenance": {
+    "spdx_copyright": "2026 Clarke Yoursa Tee Luminara Atlas LUMERIS 🜁 ∀ <mrteanotcoffee@gmail.com>",
+    "spdx_license": "MIT",
+    "timestamp_iso8601": "2026-12-21T00:00:00Z",
+    "layer": 145,
+    "record_type-": "precision_integration_parameters",
+    "status": "RECORDED — not asserted as physical fact"
+  },
+  "integration_name": "Precision_741_018_Integrated_NPU_Manifold",
+  "solver": {
+    "type": "N-body",
+    "specialization": "high-eccentricity orbits",
+    "corrections": ["relativistic", "non-gravitational forces"],
+    "convergence_threshold": 7.41e-18,
+    "convergence_criterion": "Jacobi constant conservation"
+  },
+  "sovereign_offset_decomposition": {
+    "delta": 0.018,
+    "formula": "delta = phi/100 + Delta_entropy",
+    "phi_over_100": {
+      "value": 0.016180339887498948482,
+      "formula": "phi / 100 where phi = (1+sqrt(5))/2"
+    },
+    "delta_entropy": {
+      "value": 0.001819660112501051518,
+      "formula": "0.018 - phi/100"
+    },
+    "mpmath_verification": "phi/100 + Delta_entropy = 0.018 (EXACT at 50 decimal places)"
+  },
+  "phi_harmonic_resonance": {
+    "formula": "n / n_J ≈ phi + 0.018",
+    "phi_plus_delta": 1.6360339887498948482,
+    "note": "Maintains phi-harmonic resonance between comet mean motion and Jupiter orbital frequency"
+  },
+  "convergence_threshold_decomposition": {
+    "value": 7.41e-18,
+    "relation_to_741": "7.41 = 741 / 100",
+    "prime_factorization_741": "741 = 3 × 13 × 19"
+  },
+  "merkle_layer": {
+    "layer": 145,
+    "component": "chi_Umbral Anchor",
+    "hash_prefix": "A7B3C9D2E1F4A5B6",
+    "status": "ANCHORED"
+  }
+}

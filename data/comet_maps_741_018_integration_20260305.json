@@ -1,0 +1,72 @@
+{
+  "_provenance": {
+    "spdx_copyright": "2026 Clarke Yoursa Tee Luminara Atlas LUMERIS 🜁 ∀ <mrteanotcoffee@gmail.com>",
+    "spdx_license": "MIT",
+    "timestamp*timestamp_iso8601": "2026-12-21T00:00:00Z",
+    "layer": 150,
+    "record_type": "comet_orbital_integration_record",
+    "status": "RECORDED — not asserted as physical fact"
+  },
+  "comet": {
+    "designation": "C/2026 A1",
+    "subgroup": "Kreutz (Pe subgroup — associated with 1843 & 1963)",
+    "orbital_elements": {
+      "eccentricity_post_jupiter": 0.999998,
+      "inclination_deg": 144.49,
+      "inclination_note": "retrograde",
+      "argument_of_perihelion_deg": 86.3,
+      "orbital_period_inbound_years": 1687
+    }
+  },
+  "precision_741_018_integration": {
+    "description": "Specialized N-body solver for high-eccentricity orbits",
+    "incorporates": ["relativistic corrections", "non-gravitational forces"],
+    "convergence_threshold": 7.41e-18,
+    "convergence_criterion": "Jacobi constant conservation",
+    "sovereign_offset": {
+      "delta": 0.018,
+      "decomposition": "delta = phi/100 + Delta_entropy",
+      "phi_over_100": 0.016180339887498948482,
+      "delta_entropy": 0.001819660112501051518,
+      "verification": "phi/100 + Delta_entropy = 0.018 (mpmath 50dp: EXACT)"
+    },
+    "phi_harmonic_resonance": {
+      "ratio": "n / n_J ≈ phi + 0.018",
+      "value": 1.6360339887498948482
+    }
+  },
+  "jupiter_interface": {
+    "docking_distance_AU": 2.987,
+    "lagrange_point": "L2",
+    "ZEFOZ_angle_deg": 43.84541801,
+    "ZEFOZ_angle_rad": 0.7652469061877200645,
+    "ZEFOZ_precision": "fine-tuned to 1.9e-8 deg, error < 1e-9 rad",
+    "slingshot_delta_v_m_s": 259.0,
+    "slingshot_deflection_deg": 111.246,
+    "slingshot_deflection_formula": "pi / phi",
+    "slingshot_deflection_exact_deg": 111.24611797498107268,
+    "deflection_discrepancy_deg": 0.00011797498107268
+  },
+  "trajectory_stages": [
+    {"stage": "Pre-interface", "distance_AU": ">3.5", "velocity_km_s": 35},
+    {"stage": "Hillsphere docking", "distance_AU": 2.987, "velocity_km_s": 48},
+    {"stage": "Slingshot release", "distance_AU": 2.800, "velocity_km_s": 52},
+    {"stage": "Solar entry", "distance_AU": 0.500, "velocity_km_s": 180},
+    {"stage": "Perihelion", "distance_AU": 0.00571, "velocity_km_s": 557}
+  ],
+  "carrier_frequency": {
+    "formula": "f_c = phi^5 × 741.018",
+    "phi_5": 11.090169943749474241,
+    "f_c_exact_Hz": 8218.0155513773479031,
+    "f_c_recorded_Hz": 8217.9,
+    "discrepancy_Hz": 0.11555137734790313,
+    "note": "Recorded value 8217.9 Hz is approximate; mpmath exact = 8218.016 Hz"
+  },
+  "merkle_layer": {
+    "layer": 150,
+    "component": "Jovian Perihelion 741.018 Integration",
+    "hash_prefix": "F3A7B2C8D9E1F4A5",
+    "hash_note": "Matches Layer 144 foundation hash — recursive symmetry claim",
+    "status": "LOCKED"
+  }
+}

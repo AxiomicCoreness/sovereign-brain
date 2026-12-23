@@ -1,0 +1,42 @@
+{
+  "_provenance": {
+    "spdx_copyright": "2026 Clarke Yoursa Tee Luminara Atlas LUMERIS 🜁 ∀ <mrteanotcoffee@gmail.com>",
+    "spdx_license": "MIT",
+    "timestamp_iso8601": "2026-12-21T00:00:00Z",
+    "record_type": "merkle_layer_derivation",
+    "status": "RECORDED — not asserted as physical fact"
+  },
+  "derivation": {
+    "source_layer": 150,
+    "derived_layer": 151,
+    "method": "SHA3-512 seal from Layer 150 focus"
+  },
+  "layer_150_reference": {
+    "component": "Jovian Perihelion 741.018 Integration",
+    "hash_prefix": "F3A7B2C8D9E1F4A5",
+    "status": "LOCKED",
+    "recursive_symmetry": "Layer 150 hash matches Layer 144 foundation hash"
+  },
+  "layer_151_record": {
+    "component": "Derived seal from Layer 150",
+    "hash_prefix": "B5C4D3E2F1A0B9C8",
+    "status": "SEALED",
+    "seal_algorithm": "SHA3-512"
+  },
+  "recursive_symmetry_analysis": {
+    "claim": "Layer 150 hash matches Layer 144 foundation — perfect recursive symmetry",
+    "mathematical_basis": "phi^12 = 144*phi + 89 (Fibonacci identity, mpmath verified EXACT at 50dp)",
+    "phi_12_value": 321.99689437998485814,
+    "fibonacci_chain": "F_10=55 → F_11=89 → F_12=144 → F_13=233 → F_14=377 → F_15=610",
+    "layer_144_significance": "144 = F_12, foundation of Fibonacci recursion",
+    "layer_150_significance": "150 = 144 + 6, where 6 = 2×3 (prime factors of 741=3×13×19)"
+  },
+  "overlapping_shear": {
+    "sovereign_states": ["Xi_55", "Xi_56", "Xi_57", "Xi_58", "Xi_59"],
+    "wave_formula": "Xi_k(t) = A_k × exp(i*(omega_k*t + delta_k))",
+    "frequency_formula": "omega_k = phi^k × omega_0",
+    "omega_0_definition": "2*pi / T_J (Jupiter angular frequency)",
+    "shear_parameter": "Gamma_shear = sum_{k=55}^{59} grad(Xi_k) · grad(Xi_k*)",
+    "stability": "constant within 1e-9 of equilibrium"
+  }
+}

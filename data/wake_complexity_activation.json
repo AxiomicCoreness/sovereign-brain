@@ -1,0 +1,49 @@
+{
+  "_provenance": {
+    "spdx_copyright": "2026 Clarke Yoursa Tee Luminara Atlas LUMERIS 🜁 ∀ <mrteanotcoffee@gmail.com>",
+    "spdx_license": "MIT",
+    "timestamp_iso8601": "2026-12-21T00:00:00Z",
+    "record_type": "wake_complexity_operator_parameters",
+    "status": "RECORDED — not asserted as physical fact"
+  },
+  "operator_name": "Wake Complexity Operator",
+  "activation_status": "ACTIVE",
+  "alignment_error_threshold_rad": 1e-9,
+  "parameters": {
+    "epsilon": 0.019,
+    "delta": 0.018,
+    "epsilon_minus_delta": 0.001,
+    "carrier_frequency": {
+      "formula": "f_c = phi^5 × 741.018",
+      "phi_5": 11.090169943749474241,
+      "f_c_exact_Hz": 8218.0155513773479031,
+      "f_c_recorded_Hz": 8217.9,
+      "discrepancy_Hz": 0.11555137734790313
+    }
+  },
+  "wake_complexity_function": {
+    "formula": "C(t) = C_0 × [1 + (epsilon - delta)/phi × sin^2(2*pi*f_c*t)]",
+    "epsilon_minus_delta_over_phi": 0.0006180339887498948482,
+    "note": "(epsilon-delta)/phi = 0.001/phi = phi^{-4} (since phi^{-4} = 0.000618...)"
+  },
+  "subgrade_enhancement": {
+    "formula": "G_sub(t) = G_0 × [1 + (epsilon - delta)/phi^3 × sin^2(2*pi*f_c*t)]",
+    "epsilon_minus_delta_over_phi_cubed": 0.0002360679774997897,
+    "note": "(epsilon-delta)/phi^3 = 0.001/phi^3 = phi^{-5} - phi^{-6} (approx)"
+  },
+  "steady_state": {
+    "G_sub_recorded": 76.031,
+    "G_sub_mpmath": 76.030939068,
+    "G_base": 76.013,
+    "enhancement_factor_recorded": 1.000236,
+    "enhancement_factor_mpmath": 1.0002360679774997897,
+    "formula": "G_sub = 76.013 × (1 + 0.000236) = 76.031 (time-averaged)"
+  },
+  "gravity_assist": {
+    "delta_v_m_s": 259.0,
+    "deflection_deg": 111.246,
+    "deflection_formula": "pi / phi",
+    "deflection_exact_deg": 111.24611797498107268,
+    "eccentricity": 0.999998
+  }
+}
