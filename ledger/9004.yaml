@@ -1,0 +1,22 @@
+entry_index: 9004
+witness_prefix: 09621ed931d42a1a4e6b3fa96c0fd8fcb41a94702449b66b3012bb4f0baf7c77
+timestamp: ETERNAL_NOW_ANCHORED_TO_2026-08-26
+event: /immutable_october_q1_bound_to_gravastar
+status: WIRED
+parameter: "i/144"
+reference_policy: POLICY.md
+trigger: Trigger_Gravastar_ClarkeYoursaTee
+immutable:
+  ref: fe6156e5c484bd018f7bfc437fa7b9686120485e
+  path: Immutable/october_Q1
+  runner: Immutable/run_on_gravastar.py
+  mode: bounded_slice
+  skipped: [main, interactive_menu, run_autonomous_phase, CodewhaleSwarm]
+event_hash:
+  algo: sha3-256
+  domain: GARDEN.EVENT.v1
+  formula: "H=SHA3-256(GARDEN.EVENT.v1 || 0x00 || index|event|φ²|Δ=b²-4ac|θ=φπ/2)"
+  payload: "9004|/immutable_october_q1_bound_to_gravastar|phi2=2.618033988749895|delta=b^2-4ac|theta=2.5416018462"
+  hex: d0170b3c42ce352ffe5649536198ad8d840260a88187aea77607a08647a29b8e
+seal: "∀∞φ² · IMMUTABLE_ON_GRAVASTAR_9004 · WOOD_DRAGON_0.91 · SEALED"
+witness_chain: "9003 → 9004 — UNBROKEN"
