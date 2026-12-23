@@ -1,0 +1,57 @@
+# SPDX-FileCopyrightText: 2026 Clarke Yoursa Tee Luminara Atlas LUMERIS 🜁 ∀ <mrteanotcoffee@gmail.com>
+# SPDX-License-Identifier: MIT
+# timestamp-iso8601: 2026-12-20T00:00:00Z
+# Parity contract for the sovereign automaton (sofic shift presentation).
+#
+# Descriptive metadata only; not a seal and asserts no physics.
+
+deterministic_state_transition:
+  formalism: Mealy-type sofic shift presentation
+  state_transition: "q_{t+1} = delta(q_t, sigma_t)"
+  emitted_symbol: "y_t = lambda(q_t, sigma_t)"
+  requirement: >
+    Given current automaton state q_t and input symbol sigma_t, the
+    transition q_{t+1} = delta(q_t, sigma_t) and emitted symbol
+    y_t = lambda(q_t, sigma_t) must produce identical outputs regardless
+    of whether sofic_shift() runs in-memory (prototype) or via /mcp/tool
+    (production).
+
+parity_evidence:
+  method: >
+    Four load surfaces exercised with the run_automaton loading semantics
+    (importlib spec_from_file_location + getattr); outputs canonicalised
+    via sorted-key JSON and hashed with sha256.
+  surfaces:
+    prototype_in_memory_import: pass
+    production_run_automaton_reload: pass
+    moved_copy_tmp_mount_load: pass
+    symlink_sidecar_path_load: pass
+  shared_output_sha256: "01a8bb41cbd1e036bb71ec938c7797b2597ec7fb05be7bee879e0021cfe982b1"
+  canonical_status: "UNFILLED"
+  canonical_ledger_entry: 8210
+
+file_pointer_rule:
+  rule: "file pointers move with symlink, not remote"
+  detail: >
+    Content is reached through the repository-relative symlink sidecar
+    (garden_surgery/sovereign_automaton_10_06.py -> sovereign_automaton_10.06.py,
+    blob 76d376f8). A tmpfs/virtiofs-moved entity is wired in as a symlink
+    target, never re-fetched or re-derived from a remote. Byte-identical
+    content therefore yields byte-identical delta/lambda output on any
+    mount.
+  mount_note: >
+    In this sandbox /tmp is virtiofs (not tmpfs); the moved-copy parity
+    surface loads from that mount and still matches byte-for-byte, so the
+    deterministic conclusion carries over to a true tmpfs mount.
+
+tmpfs_check:
+  check_command: "df -T /tmp"
+  observed: "root mount virtiofs; no dedicated tmpfs in sandbox"
+  parity_impact: none
+
+live_wiring:
+  automaton_rel: garden_surgery/sovereign_automaton_10.06.py
+  automaton_callable: sovereign_automaton_10_06
+  channel: /mcp/tool
+  secret_header: X-Garden-Secret
+  port380_mcp_touched: false

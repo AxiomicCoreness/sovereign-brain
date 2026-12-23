@@ -1,0 +1,48 @@
+# SPDX-FileCopyrightText: 2026 Clarke Yoursa Tee Luminara Atlas LUMERIS 🜁 ∀ <mrteanotcoffee@gmail.com>
+# SPDX-License-Identifier: MIT
+# timestamp-iso8601: 2026-12-20T00:00:00Z
+# Sidecar metadata for garden_surgery/sovereign_automaton_10_06.py (symlink).
+#
+# This file records the wiring facts around the symlink sidecar. It is
+# descriptive metadata only; it is not a seal and asserts no physics.
+
+symlink_sidecar:
+  link: garden_surgery/sovereign_automaton_10_06.py
+  link_mode: 120000
+  target: garden_surgery/sovereign_automaton_10.06.py
+  target_blob: 76d376f844528cf804dd5877d7008e0349904cf1
+  target_role: canonical_body
+  link_role: slot_marker
+  rationale: >
+    The underscore-named file was a pure reserved-slot stub (428 bytes,
+    blob 38093e79, no implementation: docstring + FILLED = False only,
+    per the iphone12_canary_stub.py convention). Re-wiring it as a
+    same-directory symlink keeps the slot visible in the index without
+    maintaining a second copy. No implementation content was lost: the
+    stub never contained any.
+
+live_wiring:
+  automaton_rel: garden_surgery/sovereign_automaton_10.06.py
+  automaton_callable: sovereign_automaton_10_06
+  loader: port380_mcp.py run_automaton (importlib, FileNotFoundError /
+    ImportError raised explicitly)
+  channel: /mcp/tool
+  response_fields_added_by_debe50f5: [ok, text, callable, text_consumed]
+  text_consumed: false
+  secret_header: X-Garden-Secret
+  port380_mcp_touched: false
+  routes_preserved: [/health, /healthz, /status, /status/internal, /380,
+    /quantum-chessboard/health, /gate, /pulse, /mcp/tool, /cdp/status]
+
+drosophila_connectome_neuron_count:
+  value: 166691
+  status: commander_stated
+  note: >
+    166,691 is recorded as stated by the commander alongside this symlink
+    sidecar. It is an external-fact declaration, not a repository-derived
+    count: the repo connectome assets do not enumerate 166,691 rows.
+  repo_connectome_assets:
+    - docs/connectome_106544_96482.json
+    - src/main/resources/connectome/neuron_index.json
+    - src/main/resources/connectome/connectivity_edge_schema.json
+    - src/main/resources/HHMIJaneliaMap.xml
