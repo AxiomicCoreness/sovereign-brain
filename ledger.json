@@ -1,0 +1,15 @@
+{
+  "index": 1,
+  "entries": [
+    {
+      "kind": "checkpoint_save",
+      "event": "session_finalized",
+      "head": "3f313918",
+      "description": "Dirty work directory finalized; reset to origin/main 3f313918; all prior fixes absorbed by remote force-push; spool re-sync on clean base",
+      "carries_algorithm_trace": false,
+      "ts": 1797949761.1490226,
+      "seal": "5a649468e38e3e9f4d05c786e78b88d011ba2e4ce022547ce02abbe05a0bccb6",
+      "entry_index": 1
+    }
+  ]
+}

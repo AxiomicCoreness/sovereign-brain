@@ -1,0 +1,43 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it using the metadata from this file."
+type: software
+title: "AxiomicCoreness/hello_world.py — sovereign_engine"
+version: "8755.0.0"
+date-released: "2026-10-19"
+# Concept DOI: always resolves to the latest archived version.
+doi: 10.5281/zenodo.23378305
+identifiers:
+  - type: doi
+    value: 10.5281/zenodo.23378305
+    description: "Concept DOI (all versions)"
+  - type: doi
+    value: 10.5281/zenodo.23378306
+    description: "Version 5.0.0"
+  - type: doi
+    value: 10.5281/zenodo.23479808
+    description: "Version 8755.0.0"
+authors:
+  - family-names: "Tee"
+    given-names: "Clarke Yoursa"
+license: MIT
+# canonical host: atomgit.com/ClarkeYoursaTee/AxiomicCoreness (declared 2026-10-29)
+repository-code: "https://atomgit.com/ClarkeYoursaTee/AxiomicCoreness"
+url:
+  - "https://atomgit.com/ClarkeYoursaTee/AxiomicCoreness"
+  - "https://github.com/AxiomicCoreness/hello_world.py"
+keywords:
+  - AxiomicCoreness
+  - hello_world.py
+  - sovereign-engine
+  - FastAPI
+  - pydantic
+  - fastMCP
+  - hash-chained-ledger
+  - SHA3-256
+  - argo-rollouts
+  - gateway-api
+abstract: >-
+  Public MIT-licensed sovereign engine: a FastAPI application with a
+  Port-380 MCP gate, an append-only hash-chained YAML ledger (ledger/ and
+  ledger.v2/) sealed with SHA3-256, a ledger verifier run in CI, and
+  Argo CD / Argo Rollouts manifests for Gateway API canary delivery.
