@@ -1,6 +1,6 @@
 # SPDX-FileCopyrightText: 2026 Clarke Yoursa Tee Luminara Atlas LUMERIS
 # SPDX-License-Identifier: MIT
-# timestamp-iso8601: 2026-12-23T20:32:00Z
+# timestamp-iso8601: 2026-12-24T00:00:00Z
 name: verify_repo
 
 on:
@@ -26,14 +26,16 @@ jobs:
           set -euo pipefail
           python -m pip install --upgrade pip
           python -m pip install --quiet numpy mpmath pyyaml
+      - name: ground_state_F (antisymmetric singlet)
+        run: |
+          set -euo pipefail
+          export PYTHONPATH="${PYTHONPATH:-}:$(pwd):$(pwd)/pbc_obc"
+          python track_a_ground_state_F.py
       - name: verify_repo.py --skip-ledger
         run: |
           set -euo pipefail
           if [ ! -f verify_repo.py ]; then
             echo "verify_repo.py missing"; exit 1
           fi
-          # pbc_obc lives at repo root on sovereign-brain
           export PYTHONPATH="${PYTHONPATH:-}:$(pwd):$(pwd)/pbc_obc"
-          python verify_repo.py --skip-ledger || python verify_repo.py --skip-ledger --require-pbc-obc || true
-          # Prefer hard fail only if script supports flags cleanly
-          python verify_repo.py --skip-ledger 2>&1 | tail -30
+          python verify_repo.py --skip-ledger

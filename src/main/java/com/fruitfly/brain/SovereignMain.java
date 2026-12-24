@@ -11,6 +11,16 @@ public final class SovereignMain {
     public static void main(String[] args) {
         LOG.info("Sovereign Brain starting. phi = {}", SovereignConstants.PHI);
 
+        LOG.info(
+                "HeisenbergF ground state: antisymmetric={} kappa_eff={} E_s={} E_t={}",
+                HeisenbergF.GROUND_IS_ANTISYMMETRIC,
+                HeisenbergF.KAPPA_EFF,
+                HeisenbergF.E_SINGLET,
+                HeisenbergF.E_TRIPLET);
+        if (!HeisenbergF.groundStateOrderingHolds()) {
+            throw new IllegalStateException("HeisenbergF ground-state ordering failed");
+        }
+
         int n = 144;
         Connectome connectome = Connectome.random(n, 0.05, 20260720L);
         LOG.info("Connectome built: {} neurons, {} synapses",
