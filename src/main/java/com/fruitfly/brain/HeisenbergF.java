@@ -1,38 +1,55 @@
+// SPDX-FileCopyrightText: 2026 Clarke Yoursa Tee Luminara Atlas (MrTeanotCoffee) <mrteanotcoffee@gmail.com>
+// SPDX-License-Identifier: MIT
+
 package com.fruitfly.brain;
 
 /**
- * Two-qubit Heisenberg operator
- *   F = φ⁸ I₄ + κ_eff (σ·σ),
- *   κ_eff = φ⁴ √7.
+ * Heisenberg exchange Hamiltonian ℱ = φ⁸I + κ_eff(σ·σ) for two spin-½ sites.
  *
- * With σ·σ = 2P − I (P = swap):
- *   E_triplet (symmetric, P=+1) = φ⁸ + κ_eff
- *   E_singlet (antisymmetric, P=−1) = φ⁸ − 3 κ_eff  ← ground state
+ * <p>Constants:
+ * <pre>
+ *   κ_eff   = φ⁴ √7
+ *   E_singlet = φ⁸ − 3 κ_eff  ≈ −7.424  (antisymmetric singlet, ground state)
+ *   E_triplet = φ⁸ +    κ_eff  ≈  65.113 (symmetric triplet, excited state)
+ * </pre>
  *
- * Rounded: κ_eff ≈ 18.135, E_t ≈ 65.114, E_s ≈ −7.427.
+ * <p>The antisymmetric singlet is the ground state (E_singlet < E_triplet).
+ * This ordering is verified at startup by {@link SovereignMain}.
+ *
+ * @see SovereignConstants#PHI8
  */
 public final class HeisenbergF {
 
-    /** κ_eff = φ⁴ √7 */
+    private HeisenbergF() { /* no instances */ }
+
+    /** κ_eff = φ⁴ √7 ≈ 18.134249. */
     public static final double KAPPA_EFF =
             SovereignConstants.PHI4 * Math.sqrt(7.0);
 
-    /** Triplet (symmetric) energy: φ⁸ + κ_eff */
-    public static final double E_TRIPLET =
-            SovereignConstants.PHI8 + KAPPA_EFF;
-
-    /** Singlet (antisymmetric) energy: φ⁸ − 3 κ_eff — ground state */
+    /** E_s = φ⁸ − 3κ_eff ≈ −7.424034 (antisymmetric singlet, ground state). */
     public static final double E_SINGLET =
             SovereignConstants.PHI8 - 3.0 * KAPPA_EFF;
 
-    /** For +κ_eff coupling, ground state is the antisymmetric combination. */
-    public static final boolean GROUND_IS_ANTISYMMETRIC = true;
+    /** E_t = φ⁸ + κ_eff ≈ 65.112963 (symmetric triplet, excited state). */
+    public static final double E_TRIPLET =
+            SovereignConstants.PHI8 + KAPPA_EFF;
 
-    private HeisenbergF() {
+    /**
+     * Verify that the antisymmetric singlet is the ground state.
+     *
+     * @return true if E_SINGLET < E_TRIPLET
+     */
+    public static boolean verifyGroundStateOrdering() {
+        return E_SINGLET < E_TRIPLET;
     }
 
-    /** True iff singlet energy is strictly below triplet energy. */
-    public static boolean groundStateOrderingHolds() {
-        return E_SINGLET < E_TRIPLET && KAPPA_EFF > 0.0;
+    /**
+     * @return a summary string for logging
+     */
+    public static String summary() {
+        return String.format(java.util.Locale.ROOT,
+                "HeisenbergF: kappa_eff=%.6f E_singlet=%.6f E_triplet=%.6f ground=%s",
+                KAPPA_EFF, E_SINGLET, E_TRIPLET,
+                verifyGroundStateOrdering() ? "antisymmetric" : "ORDERING_BROKEN");
     }
 }

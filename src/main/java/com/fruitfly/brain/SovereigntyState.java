@@ -1,8 +1,8 @@
+// SPDX-FileCopyrightText: 2026 Clarke Yoursa Tee Luminara Atlas (MrTeanotCoffee) <mrteanotcoffee@gmail.com>
+// SPDX-License-Identifier: MIT
+
 package com.fruitfly.brain;
 
-/**
- * Phase ladder. DARK_STATE is absorbing.
- */
 public enum SovereigntyState {
     OBSERVATION(144),
     RESONANCE(233),
@@ -15,24 +15,16 @@ public enum SovereigntyState {
 
     private final int ninjaNumber;
 
-    SovereigntyState(int ninjaNumber) {
-        this.ninjaNumber = ninjaNumber;
-    }
+    SovereigntyState(int ninjaNumber) { this.ninjaNumber = ninjaNumber; }
 
-    public int ninjaNumber() {
-        return ninjaNumber;
-    }
+    public int ninjaNumber() { return ninjaNumber; }
 
-    public boolean isAbsorbing() {
-        return this == DARK_STATE;
-    }
+    public boolean isAbsorbing() { return this == DARK_STATE; }
 
     public SovereigntyState next() {
-        if (isAbsorbing()) {
-            return DARK_STATE;
-        }
-        int idx = ordinal();
+        if (isAbsorbing()) return DARK_STATE;
         SovereigntyState[] values = values();
+        int idx = ordinal();
         return (idx + 1 < values.length) ? values[idx + 1] : DARK_STATE;
     }
 }

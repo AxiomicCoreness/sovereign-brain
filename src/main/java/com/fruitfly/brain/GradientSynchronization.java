@@ -1,47 +1,47 @@
+// SPDX-FileCopyrightText: 2026 Clarke Yoursa Tee Luminara Atlas (MrTeanotCoffee) <mrteanotcoffee@gmail.com>
+// SPDX-License-Identifier: MIT
+
 package com.fruitfly.brain;
 
-/** Hebbian tensor update, then row L2 normalisation. */
+/**
+ * Hebbian update with eta = 1 (full replacement, then row-L2 normalize).
+ *
+ * Dependency-free except SovereignConstants.ETA_UNITY.
+ */
 public final class GradientSynchronization {
 
-    private GradientSynchronization() {
-    }
+    private GradientSynchronization() {}
 
-    public static double[][] gradientSynchronizationPriority(
-            double[] swarmVoltages,
-            double[][] tensor,
-            double learningRate) {
-        int n = swarmVoltages.length;
+    /**
+     * T_ij <- T_ij + eta * s_i * s_j, then row-L2 normalize.
+     * eta = 1 makes this a full-replacement update.
+     */
+    public static void gradientSynchronizationPriority(double[] voltages, double[][] tensor) {
+        if (voltages == null || tensor == null) {
+            throw new IllegalArgumentException("voltages and tensor must be non-null");
+        }
+        int n = voltages.length;
         if (tensor.length != n) {
-            throw new IllegalArgumentException("tensor dims must match swarm size");
+            throw new IllegalArgumentException("tensor row count must match voltages");
         }
-        double[] s = new double[n];
+        double eta = SovereignConstants.ETA_UNITY;
         for (int i = 0; i < n; i++) {
-            s[i] = swarmVoltages[i] >= -45.0 ? 1.0 : 0.0;
-        }
-        for (int i = 0; i < n; i++) {
-            for (int j = 0; j < n; j++) {
-                tensor[i][j] += learningRate * s[i] * s[j];
+            if (tensor[i].length != n) {
+                throw new IllegalArgumentException("tensor must be square");
             }
-        }
-        for (int i = 0; i < n; i++) {
-            double rowNorm = 0.0;
             for (int j = 0; j < n; j++) {
-                rowNorm += tensor[i][j] * tensor[i][j];
+                tensor[i][j] += eta * voltages[i] * voltages[j];
             }
-            rowNorm = Math.sqrt(rowNorm);
-            if (rowNorm > 1e-12) {
+            double norm = 0.0;
+            for (int j = 0; j < n; j++) {
+                norm += tensor[i][j] * tensor[i][j];
+            }
+            norm = Math.sqrt(norm);
+            if (norm > 0.0) {
                 for (int j = 0; j < n; j++) {
-                    tensor[i][j] /= rowNorm;
+                    tensor[i][j] /= norm;
                 }
             }
         }
-        return tensor;
-    }
-
-    public static double[][] gradientSynchronizationPriority(
-            double[] swarmVoltages,
-            double[][] tensor) {
-        return gradientSynchronizationPriority(
-                swarmVoltages, tensor, SovereignConstants.ETA_UNITY);
     }
 }
