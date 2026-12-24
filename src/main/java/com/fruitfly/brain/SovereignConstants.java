@@ -3,6 +3,9 @@ package com.fruitfly.brain;
 /**
  * phi-harmonic constants of the Sovereign Brain.
  * Namespace only; not instantiable.
+ *
+ * Ground-state companion: {@link HeisenbergF}
+ *   κ_eff = PHI4 * √7, E_singlet = PHI8 − 3 κ_eff (antisymmetric GS).
  */
 public final class SovereignConstants {
 
