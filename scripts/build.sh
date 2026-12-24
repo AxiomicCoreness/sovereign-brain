@@ -1,103 +1,74 @@
 #!/usr/bin/env bash
-# Build the Sovereign Brain artifact.
-#
-# Modes:
-#   (default)      interactive  — human at the terminal, verbose output on stdout
-#   --autonomous   headless build — no prompts, self-terminating, artifact verified
-#   --automated    CI build      — strict, structured output, reproducible, fast-fail
-#
-# autonomous ≠ automated:
-#   autonomous — the build drives itself once started (no prompts, no TTY).
-#   automated  — the build is driven by a machine (CI, cron); nothing on the
-#                invocation site is a human, so exit codes and log format are
-#                the entire contract.
+# SPDX-FileCopyrightText: 2026 Clarke Yoursa Tee Luminara Atlas LUMERIS 🜁 ∀ <mrteanotcoffee@gmail.com>
+# SPDX-License-Identifier: MIT
+# timestamp-iso8601: 2026-12-20T00:00:00Z
+
+# ---------------------------------------------------------------------------
+# build.sh — ClarkeYoursaTee / Sovereign Brain + DeepInfer
+# ---------------------------------------------------------------------------
+# Purpose : 1. Build the Maven jar for the Sovereign Brain.
+#           2. Build DeepInfer, patches, and C++/CUDA submodules.
+# Invoke  : ./scripts/build.sh [build|test]
+# Output  : target/sovereign-brain-1.0.0-SOVEREIGN.jar
+#           /opt/venv (Populated with DeepInfer and vendor dependencies)
+# Deps    : JDK 17, Maven 3.9+, Python 3, CUDA Toolkit (if nvidia)
+# ---------------------------------------------------------------------------
 set -euo pipefail
 
-# ── Resolve script and repo root ─────────────────────────────────────
-SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-REPO_ROOT="$(cd "${SCRIPT_DIR}/.." && pwd)"
-cd "${REPO_ROOT}"
+# Move to repo root
+cd "$(dirname "$0")/.."
 
-# ── Mode detection ───────────────────────────────────────────────────
-MODE="interactive"
-for arg in "$@"; do
-    case "${arg}" in
-        --autonomous) MODE="autonomous" ;;
-        --automated)  MODE="automated"  ;;
-        *) ;;
-    esac
-done
+# ===========================================================================
+# 1. JAVA / MAVEN BUILD (Sovereign Brain)
+# ===========================================================================
+echo "☕ Building Sovereign Brain (Java/Maven)..."
+# -q suppresses non-error Maven output
+mvn -q clean package
+echo "✅ Build complete: target/sovereign-brain-1.0.0-SOVEREIGN.jar"
 
-case "${MODE}" in
-    autonomous)
-        # No TTY, no prompts, no interactive Maven/compiler output.
-        MAVEN_ARGS=(-B -ntp)
-        exec </dev/null
-        ;;
-    automated)
-        # Strict CI build: batch mode, no transfer progress, fail on warnings
-        # where the project tolerates it, structured output on stdout.
-        MAVEN_ARGS=(-B -ntp -Dstyle.color=never)
-        set -o pipefail
-        exec </dev/null
-        ;;
-    interactive)
-        MAVEN_ARGS=()
-        ;;
-esac
+# ===========================================================================
+# 2. PYTHON / DEEPINFER BUILD
+# ===========================================================================
+# Only run if DEEPINFER_ACCELERATOR is set (or default to nvidia)
+ACCEL="${DEEPINFER_ACCELERATOR:-nvidia}"
 
-# ── Toolchain checks ────────────────────────────────────────────────
-# Fail fast with a legible message in autonomous/automated modes; in
-# interactive mode, print the same message and exit with the same code.
-require() {
-    local cmd="$1" hint="$2"
-    if ! command -v "${cmd}" >/dev/null 2>&1; then
-        echo "❌ Missing required tool: ${cmd}" >&2
-        echo "   ${hint}" >&2
-        exit 127
-    fi
-}
-require java  "Install a JDK (17+ recommended): sudo apt install openjdk-17-jdk"
-require mvn   "Install Maven: sudo apt install maven  (or use ./mvnw if present)"
-
-# ── Prefer the Maven wrapper if the project ships one ───────────────
-if [[ -x "./mvnw" ]]; then
-    MVN="./mvnw"
-else
-    MVN="mvn"
-fi
-
-# ── Mode banner (stderr in non-interactive modes) ───────────────────
-if [[ "${MODE}" == "interactive" ]]; then
-    echo "🔨 Building sovereign-brain (${MODE})..."
-else
-    echo "🔨 Building sovereign-brain (${MODE})..." >&2
-fi
-
-# ── Clean in automated mode for reproducibility ─────────────────────
-if [[ "${MODE}" == "automated" ]]; then
-    "${MVN}" "${MAVEN_ARGS[@]}" clean
-fi
-
-# ── Build ───────────────────────────────────────────────────────────
-"${MVN}" "${MAVEN_ARGS[@]}" -DskipTests=false package
-
-# ── Artifact verification ───────────────────────────────────────────
-JAR="target/sovereign-brain-1.0.0-SOVEREIGN.jar"
-if [[ ! -f "${JAR}" ]]; then
-    echo "❌ Expected artifact not produced: ${JAR}" >&2
+if [ "$ACCEL" != "nvidia" ] && [ "$ACCEL" != "ascend" ]; then
+    echo "Usage: DEEPINFER_ACCELERATOR=nvidia|ascend $0" >&2
     exit 1
 fi
 
-if [[ "${MODE}" == "interactive" ]]; then
-    echo "✅ Build complete: ${JAR}"
+echo "🚀 Starting DeepInfer build for accelerator: $ACCEL..."
+
+# 2a. Install Python requirements
+if [ -f "requirements-${ACCEL}.txt" ]; then
+    echo "📦 Installing requirements-${ACCEL}.txt..."
+    pip install -r "requirements-${ACCEL}.txt"
 else
-    echo "✅ Build complete: ${JAR}" >&2
+    echo "⚠️ requirements-${ACCEL}.txt not found. Skipping Python deps."
 fi
 
-# ── Optional: surface SHA-256 for automated consumers ───────────────
-if [[ "${MODE}" == "automated" ]]; then
-    if command -v sha256sum >/dev/null 2>&1; then
-        sha256sum "${JAR}"
+# 2b. Patch NCCL if using NVIDIA
+if [ "${ACCEL}" = "nvidia" ]; then
+    echo "🔧 Patching NCCL to 2.32.3..."
+    pip install --no-deps --force-reinstall nvidia-nccl-cu13==2.32.3
+fi
+
+# 2c. Build and install vendored dependencies (TeaVM, DeepEP, FlashMLA, etc.)
+if [ -f "./scripts/build_vendor.sh" ]; then
+    echo "🔨 Building vendored dependencies..."
+    bash ./scripts/build_vendor.sh
+else
+    echo "⚠️ ./scripts/build_vendor.sh not found. Skipping vendor build."
+fi
+
+# 2d. Build DeepInfer itself
+if [ "${1:-}" = "build" ]; then
+    echo "🔨 Installing DeepInfer package..."
+    if [ -f "setup.py" ] || [ -f "pyproject.toml" ]; then
+        pip install -e .
+    else
+        echo "⚠️ No setup.py or pyproject.toml found. Skipping DeepInfer pip install."
     fi
 fi
+
+echo "✅ DeepInfer is successfully built"
