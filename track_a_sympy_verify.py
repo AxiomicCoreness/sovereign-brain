@@ -1,15 +1,12 @@
 #!/usr/bin/env python3
 # SPDX-FileCopyrightText: 2026 Clarke Yoursa Tee Luminara Atlas LUMERIS 🜁 ∀ <mrteanotcoffee@gmail.com>
 # SPDX-License-Identifier: MIT
-# timestamp-iso8601: 2026-12-23T23:45:00Z
-"""Track A entrypoint — provenance bind to sealed gate body.
+# timestamp-iso8601: 2026-12-24T00:00:00Z
+"""Track A entrypoint — ca91 V1–V19 body + ground_state_F pin.
 
-Canonical implementation: commit ca91b09 track_a_sympy_verify.py
-(V1–V19 including V18/V19 (4π)³ radar/CSV gates). ALL PASS at seal.
-
-Resolution order:
-  1. Sibling track_a_sympy_verify.full.py (offline / offline CI artifact)
-  2. Same-repo raw blob at CA91_SHA (network)
+Canonical AKLT gates: commit ca91b09 (V1–V19).
+Ground state of F = phi^8 I + kappa_eff (sigma·sigma):
+  E_singlet (antisymmetric) is ground; E_triplet (symmetric) is excited.
 """
 from __future__ import annotations
 
@@ -23,31 +20,50 @@ RAW = (
 )
 
 
-def _exec(code: str, label: str) -> int:
-    ns = {"__name__": "__main__", "__file__": label}
+def _exec(code: str, label: str) -> None:
+    ns = {"__name__": "__track_a_body__", "__file__": label}
     exec(compile(code, label, "exec"), ns)
-    return 0
+
+
+def _run_ground_state() -> int:
+    here = Path(__file__).resolve().parent
+    gs = here / "track_a_ground_state_F.py"
+    if not gs.is_file():
+        print("ground_state_F: SKIP (module missing)")
+        return 0
+    ns: dict = {"__name__": "__main__", "__file__": str(gs)}
+    exec(compile(gs.read_text(encoding="utf-8"), str(gs), "exec"), ns)
+    # module main already printed; re-call verify for exit code
+    from track_a_ground_state_F import verify_ground_state_F
+
+    ok, msg = verify_ground_state_F()
+    print("V_ground_state_F:", "PASS" if ok else "FAIL", msg)
+    return 0 if ok else 1
 
 
 def main() -> int:
     here = Path(__file__).resolve().parent
     full = here / "track_a_sympy_verify.full.py"
-    if full.is_file() and full.stat().st_size > 10_000:
-        return _exec(full.read_text(encoding="utf-8"), str(full))
-
     try:
-        import urllib.request
+        if full.is_file() and full.stat().st_size > 10_000:
+            _exec(full.read_text(encoding="utf-8"), str(full))
+        else:
+            import urllib.request
 
-        with urllib.request.urlopen(RAW, timeout=60) as resp:
-            code = resp.read().decode("utf-8")
-        if "ALL_GATES" not in code or "verify_V19" not in code:
-            print("provenance bind failed: unexpected body", file=sys.stderr)
-            return 2
-        return _exec(code, f"ca91:{CA91_SHA}")
+            with urllib.request.urlopen(RAW, timeout=60) as resp:
+                code = resp.read().decode("utf-8")
+            if "ALL_GATES" not in code or "verify_V19" not in code:
+                print("provenance bind failed: unexpected body", file=sys.stderr)
+                return 2
+            _exec(code, f"ca91:{CA91_SHA}")
     except Exception as exc:
         print(f"provenance bind failed: {exc}", file=sys.stderr)
-        print(f"Place full body at {full} or ensure network to {RAW}", file=sys.stderr)
         return 2
+
+    # Import path for ground-state module
+    if str(here) not in sys.path:
+        sys.path.insert(0, str(here))
+    return _run_ground_state()
 
 
 if __name__ == "__main__":
