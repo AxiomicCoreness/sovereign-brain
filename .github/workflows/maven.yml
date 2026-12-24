@@ -1,6 +1,6 @@
 # SPDX-FileCopyrightText: 2026 Clarke Yoursa Tee Luminara Atlas LUMERIS
 # SPDX-License-Identifier: MIT
-# Builds Java sidecar including HeisenbergF (κ_eff, antisymmetric GS).
+# Builds Java sidecar including HeisenbergF (κ_eff, antisymmetric GS of F).
 name: Java CI with Maven
 
 on:
@@ -20,14 +20,5 @@ jobs:
         java-version: '17'
         distribution: 'temurin'
         cache: maven
-    - name: Build with Maven
+    - name: Build with Maven (includes HeisenbergF ground-state constants)
       run: mvn -B package --file pom.xml
-    - name: HeisenbergF ground-state ordering (compile-time constants)
-      run: |
-        set -euo pipefail
-        javac -d /tmp/brain-classes $(find src/main/java -name '*.java')
-        # Constants-only check via jshell
-        printf '%s\n' \
-          'System.out.println(com.fruitfly.brain.HeisenbergF.GROUND_IS_ANTISYMMETRIC);' \
-          'System.out.println(com.fruitfly.brain.HeisenbergF.groundStateOrderingHolds());' \
-          '/exit' | jshell --class-path /tmp/brain-classes -

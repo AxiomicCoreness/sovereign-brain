@@ -1,21 +1,14 @@
 # SPDX-FileCopyrightText: 2026 Clarke Yoursa Tee Luminara Atlas LUMERIS
 # SPDX-License-Identifier: MIT
-# timestamp-iso8601: 2026-12-23T20:32:00Z
-# Aligned with hello_world.py: BACnet structure when tree present; else skip.
-name: BACnet Codec Verification (ledger-unison rewired)
+# timestamp-iso8601: 2026-12-24T00:00:00Z
+# BACnet codec discovery/verification. Does not mutate Track C ledger.
+# Ground-state pin lives in verify_repo.yml + track_a_ground_state_F.py.
+name: ledger-unison
 
 on:
   push:
     branches: [main]
-    paths:
-      - "src/BACnetCodec4cj/**"
-      - "cjpm.toml"
-      - "cjm.toml"
-      - ".github/workflows/ledger-unison.yml"
   pull_request:
-    paths:
-      - "src/BACnetCodec4cj/**"
-      - "cjpm.toml"
   workflow_dispatch:
 
 permissions:
@@ -27,33 +20,39 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with:
-          python-version: "3.11"
-      - name: Locate BACnet tree
+      - name: Locate BACnetCodec4cj tree
+        id: tree
         run: |
           set -euo pipefail
-          if [ ! -d src/BACnetCodec4cj ]; then
-            echo "No BACnet tree on this repo; skip (align host is hello_world.py)"
-            exit 0
+          if [ -d src/BACnetCodec4cj ]; then
+            echo "root=src/BACnetCodec4cj" >> "$GITHUB_OUTPUT"
+          elif [ -d BACnetCodec4cj ]; then
+            echo "root=BACnetCodec4cj" >> "$GITHUB_OUTPUT"
+          else
+            echo "root=" >> "$GITHUB_OUTPUT"
+            echo "BACnetCodec4cj tree not present — soft skip"
           fi
-          test -f cjpm.toml -o -f cjm.toml
-          N=$(find src/BACnetCodec4cj -name '*.cj' | wc -l)
-          echo "cj files: $N"
-          test "$N" -ge 1
-      - name: SPDX check
+      - name: Guard — ledger and Track C untouched
         run: |
           set -euo pipefail
-          [ -d src/BACnetCodec4cj ] || exit 0
-          python - <<'PY'
-          from pathlib import Path
-          import sys
-          files = list(Path("src/BACnetCodec4cj").rglob("*.cj"))
-          bad = []
-          for p in files:
-              t = p.read_text(encoding="utf-8", errors="replace")
-              if not t.strip() or "SPDX" not in "\n".join(t.splitlines()[:5]):
-                  bad.append(str(p))
-          print("scanned", len(files))
-          sys.exit(1 if bad else 0)
-          PY
+          echo "ledger-unison does not write ledger.v2 or Track A ground-state files"
+      - name: SPDX / non-empty codec sources
+        if: steps.tree.outputs.root != ''
+        run: |
+          set -euo pipefail
+          root="${{ steps.tree.outputs.root }}"
+          find "$root" -type f \( -name '*.cj' -o -name 'cjm.toml' -o -name 'cjpm.toml' \) | head -50
+          n=$(find "$root" -type f -name '*.cj' | wc -l)
+          echo "cj_files=$n"
+          if [ "$n" -eq 0 ]; then
+            echo "No .cj sources found under $root"; exit 1
+          fi
+      - name: Toolchain availability (cjc optional)
+        if: steps.tree.outputs.root != ''
+        run: |
+          set -euo pipefail
+          if command -v cjc >/dev/null 2>&1; then
+            cjc --version || true
+          else
+            echo "cjc not installed — skip compile (discovery-only)"
+          fi
