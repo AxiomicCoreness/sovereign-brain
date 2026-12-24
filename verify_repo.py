@@ -8,7 +8,8 @@ Fail-closed repository verification gate.
 1. SHA256SUMS manifest parity (local / container files)
 2. Git LFS pointer OID + size (no large blob download)
 3. Optional pbc_obc verification snapshot (read-only)
-4. Optional ledger.v2 chain continuity (read-only)
+4. Optional Heisenberg F ground-state pin (antisymmetric singlet)
+5. Optional ledger.v2 chain continuity (read-only)
 
 Exit codes:
   0  all enabled checks pass
@@ -120,6 +121,27 @@ def verify_pbc_obc(require: bool) -> Tuple[bool, str]:
     return overall, f"pbc_obc [{detail}]"
 
 
+def verify_ground_state_F() -> Tuple[bool, str]:
+    """Antisymmetric singlet is ground for F = phi^8 I + kappa_eff sigma·sigma."""
+    try:
+        from track_a_ground_state_F import verify_ground_state_F as _v
+        ok, msg = _v()
+        return ok, msg
+    except Exception:
+        try:
+            from pbc_obc.ground_state_F import verify, ground_state_record
+            ok = verify()
+            rec = ground_state_record()
+            msg = (
+                f"kappa_eff={rec['kappa_eff']:.6f} "
+                f"E_s={rec['E_ground_singlet']:.6f} "
+                f"E_t={rec['E_excited_triplet']:.6f}"
+            )
+            return ok, msg
+        except Exception as exc:
+            return False, f"ground_state_F unavailable: {type(exc).__name__}: {exc}"
+
+
 def verify_ledger_chain() -> Tuple[bool, str]:
     """Read-only chain continuity for ledger.v2/*.yml (sorted by entry_index)."""
     ledger_dir = REPO_ROOT / "ledger.v2"
@@ -135,7 +157,6 @@ def verify_ledger_chain() -> Tuple[bool, str]:
     except Exception as exc:
         return False, f"PyYAML required for ledger chain audit: {type(exc).__name__}: {exc}"
 
-    # Sort by parsed entry_index (fallback to filename)
     parsed: List[Tuple[int, Path, Dict[str, Any]]] = []
     for p in files:
         try:
@@ -175,29 +196,25 @@ def main() -> int:
                         help="Skip LFS pointer checks")
     args = parser.parse_args()
 
-    # Add real LFS entries here when needed
-    lfs_checks: List[Tuple[str, str, int]] = [
-        # ("model.safetensors",
-        #  "61e424ac4ceaaad46934e87b695a50b9d6c03ec062630ed4f0e60e7478e7ada2",
-        #  1131572152),
-    ]
+    lfs_checks: List[Tuple[str, str, int]] = []
 
     try:
-        # 1. SHA256SUMS manifest
         n = verify_sha256sums(args.manifest)
 
-        # 2. LFS pointers (if any configured)
         if not args.skip_lfs:
             for path, oid, size in lfs_checks:
                 verify_lfs_pointer(path, oid, size, rev=args.rev)
 
-        # 3. pbc_obc audit (optional; read-only)
         pbc_ok, pbc_msg = verify_pbc_obc(args.require_pbc_obc)
         print(f"[{'PASS' if pbc_ok else 'FAIL'}] {pbc_msg}")
         if not pbc_ok:
             raise RuntimeError(pbc_msg)
 
-        # 4. ledger.v2 chain continuity (read-only)
+        gs_ok, gs_msg = verify_ground_state_F()
+        print(f"[{'PASS' if gs_ok else 'FAIL'}] ground_state_F: {gs_msg}")
+        if not gs_ok:
+            raise RuntimeError(gs_msg)
+
         if not args.skip_ledger:
             chain_ok, chain_msg = verify_ledger_chain()
             print(f"[{'PASS' if chain_ok else 'FAIL'}] {chain_msg}")
