@@ -19,6 +19,7 @@ Modules:
   u_flip            — Q'=-Q^T invariance
   sovereignty_metric — φ-harmonic diagonal metric builder
   dimensional_tower — 233D→377D→577D→777D unification
+  ground_state_F    — antisymmetric GS of F = phi^8 I + kappa_eff sigma·sigma
 """
 
 from __future__ import annotations
@@ -73,6 +74,13 @@ MODULES: Dict[str, Dict[str, Any]] = {
         "direction": "233D → 377D → 577D → 777D",
         "description": "Fibonacci-φ harmonic dimensional unification",
     },
+    "ground_state_F": {
+        "name": "Heisenberg F Ground State",
+        "module": "pbc_obc.ground_state_F",
+        "function": "verify",
+        "direction": "E_singlet < E_triplet",
+        "description": "κ_eff=φ⁴√7; antisymmetric singlet is ground",
+    },
 }
 
 # Bidirectional pipeline specification
@@ -121,7 +129,6 @@ def run_all_verifications() -> Dict[str, Any]:
     try:
         from pbc_obc.beta_function import evaluate_beta_phi
         computed, expected, error = evaluate_beta_phi()
-        # Claim B(φ,φ²)=φ⁻¹ does not hold; pass = computation succeeds
         results["beta"] = {
             "pass": True,
             "computed": computed,
@@ -151,6 +158,23 @@ def run_all_verifications() -> Dict[str, Any]:
         results["tower"] = {"pass": all_ok and ok_fib, "detail": msg_fib}
     except Exception as e:
         results["tower"] = {"pass": False, "detail": str(e)}
+
+    # Heisenberg F ground state (antisymmetric singlet)
+    try:
+        from pbc_obc.ground_state_F import verify as verify_gs, ground_state_record
+        ok = verify_gs()
+        rec = ground_state_record()
+        results["ground_state_F"] = {
+            "pass": ok,
+            "detail": (
+                f"kappa_eff={rec['kappa_eff']:.6f} "
+                f"E_s={rec['E_ground_singlet']:.6f} "
+                f"E_t={rec['E_excited_triplet']:.6f} "
+                f"ground=anti:{rec['ground_is_antisymmetric']}"
+            ),
+        }
+    except Exception as e:
+        results["ground_state_F"] = {"pass": False, "detail": str(e)}
 
     return results
 
