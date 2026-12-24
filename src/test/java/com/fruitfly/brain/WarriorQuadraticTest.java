@@ -1,53 +1,59 @@
-package com.fruitfly.brain;
+// SPDX-FileCopyrightText: 2026 Clarke Yoursa Tee Luminara Atlas (MrTeanotCoffee) <mrteanotcoffee@gmail.com>
+// SPDX-License-Identifier: MIT
 
-import org.junit.jupiter.api.Test;
+package com.fruitfly.brain;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+import org.junit.jupiter.api.Test;
+
+/**
+ * Seed polynomial of {@link WarriorQuadratic}: x² − x − 1 = 0.
+ * Tolerances are the class's own 1e-12 gate. Nothing here loosens verify().
+ */
 class WarriorQuadraticTest {
+
+    private static final double TOL = 1e-12;
+
+    @Test
+    void coefficientsAreTheSeedPolynomial() {
+        assertEquals(1.0, WarriorQuadratic.A, 0.0);
+        assertEquals(-1.0, WarriorQuadratic.B, 0.0);
+        assertEquals(-1.0, WarriorQuadratic.C, 0.0);
+        assertEquals(5.0, WarriorQuadratic.DISCRIMINANT, 0.0);
+    }
 
     @Test
     void positiveRootIsPhi() {
-        assertEquals(SovereignConstants.PHI, WarriorQuadratic.positiveRoot(), 1e-15);
+        double phi = WarriorQuadratic.positiveRoot();
+        assertEquals(SovereignConstants.PHI, phi, TOL);
+        assertEquals(0.0, WarriorQuadratic.evaluate(phi), TOL);
+        assertTrue(Math.abs(phi * phi - phi - 1.0) < TOL);
     }
 
     @Test
-    void negativeRootIsMinusInvPhi() {
-        assertEquals(-SovereignConstants.PHI_INV, WarriorQuadratic.negativeRoot(), 1e-15);
+    void negativeRootIsMinusPhiInverse() {
+        double phi = WarriorQuadratic.positiveRoot();
+        double psi = WarriorQuadratic.negativeRoot();
+        assertEquals(-1.0 / phi, psi, TOL);
+        assertEquals(phi - 1.0, -psi, TOL);
+        assertEquals(0.0, WarriorQuadratic.evaluate(psi), TOL);
     }
 
     @Test
-    void vietaSumIsOne() {
-        assertEquals(1.0,
-                WarriorQuadratic.positiveRoot() + WarriorQuadratic.negativeRoot(),
-                1e-15);
+    void vietaSumProductAndVertex() {
+        assertEquals(1.0, WarriorQuadratic.positiveRoot() + WarriorQuadratic.negativeRoot(), TOL);
+        assertEquals(-1.0, WarriorQuadratic.positiveRoot() * WarriorQuadratic.negativeRoot(), TOL);
+        assertEquals(0.5, WarriorQuadratic.vertexX(), 0.0);
+        assertTrue(WarriorQuadratic.sumResidual() < TOL);
+        assertTrue(WarriorQuadratic.productResidual() < TOL);
+        assertTrue(WarriorQuadratic.seedResidual() < TOL);
     }
 
     @Test
-    void vietaProductIsMinusOne() {
-        assertEquals(-1.0,
-                WarriorQuadratic.positiveRoot() * WarriorQuadratic.negativeRoot(),
-                1e-15);
-    }
-
-    @Test
-    void seedEvaluatesToZeroAtPhi() {
-        assertTrue(Math.abs(WarriorQuadratic.evaluate(SovereignConstants.PHI)) < 1e-15);
-    }
-
-    @Test
-    void discriminantIsFive() {
-        assertEquals(5.0, WarriorQuadratic.DISCRIMINANT, 1e-15);
-    }
-
-    @Test
-    void vertexIsHalf() {
-        assertEquals(0.5, WarriorQuadratic.vertexX(), 1e-15);
-    }
-
-    @Test
-    void verifyAllInvariants() {
+    void verifyHoldsAtTheClassGate() {
         assertTrue(WarriorQuadratic.verify());
+        assertTrue(WarriorQuadratic.verify(TOL));
     }
 }
