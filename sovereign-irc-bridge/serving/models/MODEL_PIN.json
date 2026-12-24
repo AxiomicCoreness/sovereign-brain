@@ -1,0 +1,15 @@
+{
+  "model": "deepseek-r2-1p8b",
+  "quant": "Q4_K_M",
+  "file": "deepseek-r2-1p8b-Q4_K_M.gguf",
+  "release_tag": "model-deepseek-r2-1p8b-q4km-v1",
+  "url": "https://github.com/AxiomicCoreness/hello_world.py/releases/download/model-deepseek-r2-1p8b-q4km-v1/deepseek-r2-1p8b-Q4_K_M.gguf",
+  "size": 1259979680,
+  "gguf_sha256": "f19e0c500c4f734c6e8860e9f6e730e36d544c5f9500f74dce5339b188253af4",
+  "parts": 0,
+  "base_revision": "ad9f0ae0864d7fbcd1cd905e3c6c5b069cc8b562",
+  "layers": 33,
+  "evaluated": false,
+  "fallback_pin": "MODEL_PIN.1p5b.json",
+  "pinned_at": "2026-10-31T12:25:00-04:00"
+}
