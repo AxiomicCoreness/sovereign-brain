@@ -20,6 +20,7 @@ Modules:
   sovereignty_metric — φ-harmonic diagonal metric builder
   dimensional_tower — 233D→377D→577D→777D unification
   ground_state_F    — antisymmetric GS of F = phi^8 I + kappa_eff sigma·sigma
+  unitary_scaling_square — matrix-free exp(-i H0 dτ) (stdlib)
 """
 
 from __future__ import annotations
@@ -30,7 +31,6 @@ from typing import Dict, Any, List
 PHI = (1.0 + math.sqrt(5.0)) / 2.0
 PHI2 = PHI * PHI
 
-# Module registry — discovery endpoint
 MODULES: Dict[str, Dict[str, Any]] = {
     "pbc": {
         "name": "Post-Quantum Compression",
@@ -51,7 +51,7 @@ MODULES: Dict[str, Dict[str, Any]] = {
         "module": "pbc_obc.beta_function",
         "function": "evaluate_beta_phi",
         "direction": "B(φ,φ²) evaluation",
-        "description": "Euler beta function at golden ratio (claim B=φ⁻¹ does not hold)",
+        "description": "Euler beta function at golden ratio",
     },
     "u_flip": {
         "name": "U_flip Invariance",
@@ -81,9 +81,15 @@ MODULES: Dict[str, Dict[str, Any]] = {
         "direction": "E_singlet < E_triplet",
         "description": "κ_eff=φ⁴√7; antisymmetric singlet is ground",
     },
+    "unitary_scaling_square": {
+        "name": "Unitary scaling-and-squaring",
+        "module": "pbc_obc.unitary_scaling_square",
+        "function": "_self_test",
+        "direction": "exp(-i H0 dτ)|ψ⟩",
+        "description": "stdlib matrix-free propagator; micro=1<<s",
+    },
 }
 
-# Bidirectional pipeline specification
 PIPELINE = {
     "forward": ["577D", "233D", "12D"],
     "inverse": ["12D", "233D", "577D"],
@@ -93,7 +99,6 @@ PIPELINE = {
 
 
 def discover() -> Dict[str, Any]:
-    """Discovery endpoint: return module registry and pipeline spec."""
     return {
         "modules": MODULES,
         "pipeline": PIPELINE,
@@ -103,29 +108,29 @@ def discover() -> Dict[str, Any]:
 
 
 def run_all_verifications() -> Dict[str, Any]:
-    """Run all PBC/OBC module verifications and return results."""
     results: Dict[str, Any] = {}
 
-    # PBC verification
     try:
         from pbc_obc.compression import PostQuantumCompressor
         pbc = PostQuantumCompressor()
         trace, ok = pbc.verify_trace()
         results["pbc"] = {"pass": ok, "trace": trace, "detail": f"Tr(G_577)={trace:.10f}"}
+    except ModuleNotFoundError as e:
+        results["pbc"] = {"pass": False, "detail": f"missing dependency: {getattr(e, 'name', e)}"}
     except Exception as e:
         results["pbc"] = {"pass": False, "detail": str(e)}
 
-    # OBC verification
     try:
         from pbc_obc.bijection import ObserverSpiralBijection
         obc = ObserverSpiralBijection()
         obc_results = obc.run_all_verifications()
         all_pass = all(r["pass"] for r in obc_results.values())
         results["obc"] = {"pass": all_pass, "detail": obc_results}
+    except ModuleNotFoundError as e:
+        results["obc"] = {"pass": False, "detail": f"missing dependency: {getattr(e, 'name', e)}"}
     except Exception as e:
         results["obc"] = {"pass": False, "detail": str(e)}
 
-    # Beta function evaluation
     try:
         from pbc_obc.beta_function import evaluate_beta_phi
         computed, expected, error = evaluate_beta_phi()
@@ -139,16 +144,16 @@ def run_all_verifications() -> Dict[str, Any]:
     except Exception as e:
         results["beta"] = {"pass": False, "detail": str(e)}
 
-    # U_flip verification
     try:
         from pbc_obc.u_flip import verify_matrix_invariance, verify_scalar_invariance
         ok_m, msg_m = verify_matrix_invariance()
         ok_s, msg_s = verify_scalar_invariance()
         results["u_flip"] = {"pass": ok_m and ok_s, "detail": f"matrix:{msg_m}; scalar:{msg_s}"}
+    except ModuleNotFoundError as e:
+        results["u_flip"] = {"pass": False, "detail": f"missing dependency: {getattr(e, 'name', e)}"}
     except Exception as e:
         results["u_flip"] = {"pass": False, "detail": str(e)}
 
-    # Dimensional tower verification
     try:
         from pbc_obc.dimensional_tower import DimensionalTower, verify_fibonacci_dims
         tower = DimensionalTower()
@@ -156,10 +161,26 @@ def run_all_verifications() -> Dict[str, Any]:
         all_ok = all(ok for _, ok in traces.values())
         ok_fib, msg_fib = verify_fibonacci_dims()
         results["tower"] = {"pass": all_ok and ok_fib, "detail": msg_fib}
+    except ModuleNotFoundError as e:
+        results["tower"] = {"pass": False, "detail": f"missing dependency: {getattr(e, 'name', e)}"}
     except Exception as e:
         results["tower"] = {"pass": False, "detail": str(e)}
 
-    # Heisenberg F ground state (antisymmetric singlet)
+    try:
+        from pbc_obc.unitary_scaling_square import _self_test
+        rc = _self_test()
+        results["unitary_scaling_square"] = {
+            "pass": rc == 0,
+            "detail": "self_test PASS" if rc == 0 else f"self_test exit={rc}",
+        }
+    except ModuleNotFoundError as e:
+        results["unitary_scaling_square"] = {
+            "pass": False,
+            "detail": f"missing dependency: {getattr(e, 'name', e)}",
+        }
+    except Exception as e:
+        results["unitary_scaling_square"] = {"pass": False, "detail": str(e)}
+
     try:
         from pbc_obc.ground_state_F import verify as verify_gs, ground_state_record
         ok = verify_gs()
@@ -180,7 +201,6 @@ def run_all_verifications() -> Dict[str, Any]:
 
 
 def main() -> None:
-    """Discovery endpoint CLI: print module registry and run verifications."""
     info = discover()
     print("pbc_obc — PBC/OBC Bidirectional Compression Pipeline")
     print("=" * 60)
