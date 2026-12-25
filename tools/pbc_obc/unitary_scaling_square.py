@@ -5,10 +5,7 @@
 
 Stdlib only (math, cmath). No numpy. No dense exp(A) matrix.
 
-  A = -i * dtau * H0
-  Choose s <= MAX_STEP_N so theta = ||H0||*|dtau|/2^s <= 1.
   micro = 1 << s applications of exp(A/2^s).
-
   PHI_INV = phi^{-1} = phi - 1
 """
 from __future__ import annotations
@@ -169,5 +166,14 @@ def _test_pauli_z() -> None:
     print(f"  analytic err = {err:.3e}")
 
 
+def _self_test() -> int:
+    """Return 0 on PASS for package run_all_verifications."""
+    try:
+        _test_pauli_z()
+        return 0
+    except SystemExit:
+        return 1
+
+
 if __name__ == "__main__":
-    _test_pauli_z()
+    raise SystemExit(_self_test())
